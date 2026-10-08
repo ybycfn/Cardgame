@@ -1,0 +1,28 @@
+﻿# 文本文件：入库统一为 LF（检出时按 core.autocrlf 决定）
+* text=auto
+
+# 二进制文件：禁止任何换行符转换，避免损坏
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.bmp   binary
+*.psd   binary
+*.tga   binary
+*.fbx   binary
+*.obj   binary
+*.wav   binary
+*.mp3   binary
+*.ogg   binary
+*.dll   binary
+*.so    binary
+*.lib   binary
+*.ttf   binary
+*.otf   binary
+*.pptx  binary
+*.docx  binary
+*.xlsx  binary
+*.pdf   binary
+*.zip   binary
+*.exe   binary
+*.unitypackage binary
