@@ -1,0 +1,20 @@
+{
+    "heroMaxHp": 40,
+    "campHeal": 10,
+    "deckMax": 24,
+    "upgradeAtk": 1,
+    "upgradeHp": 1,
+    "unlockTotal": 3,
+    "startingDeck": [
+        "squirrel",
+        "squirrel",
+        "turtle",
+        "wolf",
+        "crow",
+        "insTaunt",
+        "insLife",
+        "insShield",
+        "catalyst",
+        "thornsCard"
+    ]
+}

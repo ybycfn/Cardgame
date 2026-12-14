@@ -1,0 +1,24 @@
+using CardGame.Core;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace CardGame.UI
+{
+    public sealed class MapNodeView : MonoBehaviour
+    {
+        public string NodeId;
+        public Button Button;
+        public Image Icon;
+        public GameObject AvailableGlow, CurrentMarker;
+
+        public void Bind(IApp app, bool available)
+        {
+            Button.onClick.RemoveAllListeners();
+            Button.onClick.AddListener(() => app.EnterNode(NodeId));
+            Button.interactable = available;
+            AvailableGlow.SetActive(available);
+            CurrentMarker.SetActive(app.Run.currentNode == NodeId);
+            Ui.SetGray(Icon.gameObject, !available && !app.Run.cleared.Contains(NodeId));
+        }
+    }
+}

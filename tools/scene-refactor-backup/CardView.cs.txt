@@ -1,0 +1,233 @@
+// 卡牌与单位的可视化构建（资源名统一走 ArtIds）
+using System.Collections.Generic;
+using CardGame.Core;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace CardGame.UI
+{
+    public class CardData
+    {
+        public string name;
+        public int cost;
+        public int atk;
+        public int hp;
+        public Kw[] kws;
+        public string[] artIds;
+        public CardType type;
+        public int rarity;
+        public string text;
+        public int level;
+        public int iid = -1;
+    }
+
+    /// <summary>
+    /// 扇形手牌里的单张牌：只负责姿态插值。
+    /// 基准姿态 = 折在扇形里（带倾角、相互叠压）；
+    /// 悬停姿态 = 斜着向上抬起、只收回一点倾角、放大，露出完整卡面。
+    /// 它挂在固定不动的命中区上，被抬起的是子节点卡面，
+    /// 所以卡面抬起不会把鼠标“甩出”卡片（否则会来回抖动）。
+    /// </summary>
+    public class HandCard : MonoBehaviour
+    {
+        public RectTransform Card;   // 真正被抬起的卡面（命中区的子节点）
+        public Vector2 BasePos;      // 卡面在命中区里的基准位置（通常是 0）
+        public float BaseAngle;      // 扇形里的倾角
+        public float BaseScale;
+        public float Lift;           // 完全抬起的高度
+        public float HoverScale;     // 完全抬起时的缩放
+        public float HoverAngle;     // 完全抬起时的倾角（保留扇形斜角，不摆正）
+        public bool Pinned;          // 已选中（部署 / 指定目标中）：保持半抬起
+
+        private const float PinRatio = 0.55f;   // 选中时的抬起程度（= 1 会盖住底部提示）
+
+        private bool _hovered;
+        private float _k;
+        private int _layer;
+
+        public bool Hovered { get { return _hovered; } set { _hovered = value; } }
+
+        public void Init()
+        {
+            _layer = transform.GetSiblingIndex();
+            _k = Pinned ? PinRatio : 0f;
+            Apply(_k);
+        }
+
+        /// <summary>回到建卡时的叠放层级（鼠标离开这张卡时用）。</summary>
+        public void RestoreLayer()
+        {
+            if (transform.GetSiblingIndex() != _layer) transform.SetSiblingIndex(_layer);
+        }
+
+        /// <summary>
+        /// 鼠标是否落在这张牌的“折起位 ∪ 抬起位”范围里。
+        /// 卡面抬起后会离开折起位，若只测折起位，鼠标跟着抬起的卡面往上走就会失去命中，
+        /// 卡面落回去又再次命中，于是来回抖动；所以抬起后把范围并到抬起位，命中就不会断。
+        /// </summary>
+        public bool HitTest(Vector2 p, float cardW, float cardH)
+        {
+            Vector2 c = ((RectTransform)transform).anchoredPosition;
+            float f = BaseScale > 0f ? Mathf.Lerp(BaseScale, HoverScale, _k) / BaseScale : 1f;
+            float halfW = cardW * 0.5f * f;
+            float halfH = cardH * 0.5f * f;
+            float lo = Mathf.Min(c.y - cardH * 0.5f, c.y + Lift * _k - halfH);
+            float hi = Mathf.Max(c.y + cardH * 0.5f, c.y + Lift * _k + halfH);
+
+            if (Mathf.Abs(p.x - c.x) > halfW) return false;
+            return p.y >= lo && p.y <= hi;
+        }
+
+        private void Update()
+        {
+            float target = _hovered ? 1f : (Pinned ? PinRatio : 0f);
+            if (Mathf.Approximately(_k, target)) return;
+            _k = Mathf.MoveTowards(_k, target, Time.unscaledDeltaTime / 0.09f);
+            Apply(_k);
+        }
+
+        private void Apply(float k)
+        {
+            if (Card == null) return;
+            Card.anchoredPosition = new Vector2(BasePos.x, Mathf.Lerp(BasePos.y, BasePos.y + Lift, k));
+            Card.localRotation = Quaternion.Euler(0f, 0f, Mathf.Lerp(BaseAngle, HoverAngle, k));
+            float s = Mathf.Lerp(BaseScale, HoverScale, k);
+            Card.localScale = new Vector3(s, s, 1f);
+        }
+    }
+
+    public static class CardView
+    {
+        // 基准卡尺寸 200x280，scale 控制显示大小
+        public const float CardW = 200f;
+        public const float CardH = 280f;
+
+        public static CardData InstToData(CardInst c)
+        {
+            return new CardData
+            {
+                name = c.name,
+                cost = c.cost,
+                atk = c.atk,
+                hp = c.hp,
+                kws = c.kws,
+                artIds = c.artIds,
+                type = c.type,
+                rarity = c.rarity,
+                text = c.text,
+                level = c.level,
+                iid = c.iid,
+            };
+        }
+
+        public static CardData FromDef(CardDef d)
+        {
+            return new CardData
+            {
+                name = d.name,
+                cost = d.cost,
+                atk = d.atk,
+                hp = d.hp,
+                kws = d.kws,
+                artIds = new[] { d.art },
+                type = d.type,
+                rarity = d.rarity,
+                text = d.text,
+                level = 0,
+            };
+        }
+
+        public static string FrameOf(CardType type)
+        {
+            if (type == CardType.Minion) return ArtIds.FrameMinion;
+            if (type == CardType.Field) return ArtIds.FrameField;
+            return ArtIds.FrameSpell;
+        }
+
+        public static RectTransform BuildCard(Transform parent, CardData d, float scale, float x = 0f, float y = 0f)
+        {
+            RectTransform card = Ui.Node(parent, "card", x, y);
+            card.sizeDelta = new Vector2(CardW, CardH);
+            card.localScale = new Vector3(scale, scale, 1f);
+
+            // 卡框中间是镂空的（原画黑底被抠掉），先垫一层暗底保证卡面是不透明的
+            Ui.Box(card, CardW - 16f, CardH - 16f, C.dark);
+
+            Ui.ArtWithMaterial(card, d.artIds, 150f, 0f, 42f);
+            Ui.Pic(card, FrameOf(d.type), CardW, CardH);
+            Ui.Frame(card, CardW - 6f, CardH - 6f, Ui.Rarity(d.rarity), 3f);
+
+            // 费用（cost < 0 = 战场融合产物，不是卡牌，不绘制费用）
+            if (d.cost >= 0)
+            {
+                Image cost = Ui.Pic(card, ArtIds.IconCost, 42f, 42f, -80f, 120f);
+                Ui.Label(cost.transform, d.cost.ToString(), 24, Color.white, 0f, 0f, true);
+            }
+
+            // 名称
+            Ui.Label(card, d.name, 20, C.text, 0f, -48f, true);
+
+            // 升级层数（营地升级可叠加，用 +N 表示）
+            if (d.level > 0)
+                Ui.Label(card, "+" + d.level, 18, C.green, 78f, 120f, true);
+
+            // 词条图标
+            Kw[] kws = d.kws ?? new Kw[0];
+            for (int i = 0; i < kws.Length; i++)
+            {
+                float kx = (i - (kws.Length - 1) / 2f) * 34f;
+                Ui.Pic(card, Ui.KwIcon(kws[i]), 30f, 30f, kx, -82f);
+            }
+
+            if (d.type == CardType.Minion)
+            {
+                Image a = Ui.Pic(card, ArtIds.IconAtk, 40f, 40f, -70f, -118f);
+                Ui.Label(a.transform, d.atk.ToString(), 24, Color.white, 12f, 0f, true);
+                Image h = Ui.Pic(card, ArtIds.IconHp, 40f, 40f, 58f, -118f);
+                Ui.Label(h.transform, d.hp.ToString(), 24, Color.white, 12f, 0f, true);
+            }
+            else
+            {
+                Ui.Label(card, d.type == CardType.Field ? "场地" : "服务牌", 18, C.blue, 0f, -118f);
+            }
+            return card;
+        }
+
+        /// <summary>战场单位视图（放进 210x140 的格子）</summary>
+        public static RectTransform BuildUnit(Transform parent, Unit u, float x = 0f, float y = 0f)
+        {
+            RectTransform n = Ui.Node(parent, "unit_" + u.uid, x, y);
+            n.sizeDelta = new Vector2(200f, 130f);
+
+            Ui.Art(n, u.artIds, 96f, 0f, 10f);
+            Ui.Label(n, u.name, 16, u.side == Side.Player ? C.gold : new Color32(220, 160, 160, 255), 0f, 62f, true);
+
+            // 词条小图标（圣盾会在破盾后隐藏）
+            List<Kw> shows = new List<Kw>();
+            foreach (Kw k in u.kws) if (k != Kw.Shield || u.shieldOn) shows.Add(k);
+            for (int i = 0; i < shows.Count; i++)
+            {
+                float kx = (i - (shows.Count - 1) / 2f) * 24f;
+                Ui.Pic(n, Ui.KwIcon(shows[i]), 22f, 22f, kx, -38f);
+            }
+
+            Image a = Ui.Pic(n, ArtIds.IconAtk, 34f, 34f, -66f, -48f);
+            Text al = Ui.Label(a.transform, u.atk.ToString(), 22, Color.white, 10f, 0f, true);
+            al.name = "atkLabel";
+
+            Image h = Ui.Pic(n, ArtIds.IconHp, 34f, 34f, 52f, -48f);
+            Text hl = Ui.Label(h.transform, u.hp.ToString(), 22, u.hp < u.maxHp ? C.red : Color.white, 10f, 0f, true);
+            hl.name = "hpLabel";
+
+            return n;
+        }
+
+        public static string KwLines(Kw[] kws)
+        {
+            if (kws == null || kws.Length == 0) return "（无词条）";
+            List<string> parts = new List<string>();
+            foreach (Kw k in kws) parts.Add("【" + Kws.Name(k) + "】");
+            return string.Join(" ", parts.ToArray());
+        }
+    }
+}

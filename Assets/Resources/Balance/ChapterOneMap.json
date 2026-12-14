@@ -1,0 +1,13 @@
+{
+    "swapBattlePercent": 50,
+    "swapEventPercent": 50,
+    "heightVariation": 96,
+    "routes": [
+        { "weight": 24, "layers": ["risk", "battle", "camp", "elite", "choice", "chest"] },
+        { "weight": 20, "layers": ["battle", "risk", "camp", "elite", "chest", "choice"] },
+        { "weight": 18, "layers": ["risk", "chest", "battle", "camp", "elite", "choice"] },
+        { "weight": 16, "layers": ["battle", "risk", "camp", "choice", "elite", "chest"] },
+        { "weight": 12, "layers": ["risk", "battle", "choice", "camp", "elite", "chest"] },
+        { "weight": 10, "layers": ["chest", "risk", "battle", "camp", "elite", "choice"] }
+    ]
+}

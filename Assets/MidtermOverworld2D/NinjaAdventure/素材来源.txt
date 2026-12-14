@@ -1,0 +1,7 @@
+BlueNinja.png 来自 Pixel-Boy 和 AAA 的 Ninja Adventure Asset Pack。
+角色示例原图，CC0 1.0 Universal。
+作者页 https://pixel-boy.itch.io/ninja-adventure-asset-pack
+原图 https://raw.githubusercontent.com/pixel-boy/NinjaAdventure/6ac78232d5aedcc85ce5f27d060ea92366f7c24a/content/character/ninja_blue/sprite.png
+许可 https://creativecommons.org/publicdomain/zero/1.0/
+
+原 PNG 保留完整。演示使用前四行。列从左到右为下、上、左、右。每列第一帧也用作该方向待机帧。

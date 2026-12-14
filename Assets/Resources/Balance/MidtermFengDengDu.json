@@ -1,0 +1,18 @@
+{
+    "companionCard": "turtle",
+    "companionName": "石甲龟·砾",
+    "drawOrder": [
+        "turtle", "squirrel", "wolf", "insShield",
+        "thornsCard", "catalyst",
+        "squirrel", "crow",
+        "insTaunt", "insLife"
+    ],
+    "waves": [
+        { "turn": 0, "units": [
+            { "defId": "e_goblin", "lane": 1, "row": 0 },
+            { "defId": "e_spider", "lane": 0, "row": 0 }
+        ] },
+        { "turn": 1, "units": [{ "defId": "e_goblin", "lane": 2, "row": 1 }] },
+        { "turn": 3, "units": [{ "defId": "e_hound", "lane": 1, "row": 1 }] }
+    ]
+}

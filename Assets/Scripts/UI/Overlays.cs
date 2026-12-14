@@ -1,140 +1,223 @@
-// 通用弹层：三选一奖励 / 卡牌详情 / 融合预览 / 结算 / toast（对应 Cocos 工程的 Overlays.ts）
+using System;
 using System.Collections.Generic;
 using CardGame.Core;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace CardGame.UI
 {
-    public static class Overlays
+    // 固定弹窗使用场景实例，只有卡组列表等数据项实例化 Prefab。
+    public static partial class Overlays
     {
-        public static void ShowRewardOverlay(IApp app, System.Action done)
+        public static void ShowRewardOverlay(IApp app, Action done)
         {
-            RectTransform layer = Ui.Node(app.LayerPopup, "reward");
-            Ui.Blocker(layer, 200);
-            Ui.Panel(layer, 1100, 700);
-            Ui.Label(layer, "战利品 · 三选一", 40, C.gold, 0, 280, true);
+            ShowCardPicks(app, "战利品", Content.NormalRewards(), done);
+        }
 
-            List<CardDef> picks = DB.RollRewards(3);
-            for (int i = 0; i < picks.Count; i++)
+        public static void ShowEliteRewardOverlay(IApp app, Action done)
+        {
+            ShowCardPicks(app, "精英战利品", Content.EliteRewards(), done);
+        }
+
+        private static void ShowCardPicks(IApp app, string title, List<CardDef> picks, Action done)
+        {
+            PopupView view = app.Overlays.Reward;
+            view.Title.text = picks.Count > 1 ? $"{title} · {picks.Count} 选 1" : title;
+            view.Hint.text = picks.Count == 0 ? "牌库已满或没有可选牌。" : "点击一张牌加入卡组";
+            for (int i = 0; i < view.Cards.Length; i++)
             {
-                CardDef d = picks[i];
-                CardData data = new CardData
+                bool visible = i < picks.Count;
+                view.Cards[i].gameObject.SetActive(visible);
+                view.CardCaptions[i].gameObject.SetActive(visible);
+                if (!visible) continue;
+                CardDef definition = picks[i];
+                view.Cards[i].Bind(CardView.FromDef(definition));
+                view.CardCaptions[i].text = Ui.RarityText(definition.rarity);
+                view.CardCaptions[i].color = Ui.Rarity(definition.rarity);
+                Ui.On(view.Cards[i].gameObject, () =>
                 {
-                    name = d.name,
-                    cost = d.cost,
-                    atk = d.atk,
-                    hp = d.hp,
-                    kws = d.kws,
-                    artIds = new[] { d.art },
-                    type = d.type,
-                    rarity = d.rarity,
-                    text = d.text,
-                };
-                RectTransform card = CardView.BuildCard(layer, data, 1.15f, (i - 1) * 320f, 20f);
-                Ui.Label(layer, Ui.RarityName[Mathf.Clamp(d.rarity, 0, 2)], 22,
-                    Ui.RarityColor[Mathf.Clamp(d.rarity, 0, 2)], (i - 1) * 320f, -160f);
-                Ui.On(card.gameObject, () =>
-                {
-                    app.Run.AddCard(d.id);
-                    Object.Destroy(layer.gameObject);
-                    if (done != null) done();
+                    if (!app.Run.AddCard(definition.id)) { Toast(app, "卡组已满（上限 " + Rules.DeckMax + " 张）"); return; }
+                    view.Close();
+                    done?.Invoke();
+                    Toast(app, "获得「" + definition.name + "」");
                 });
             }
-
-            Ui.Btn(layer, "跳过奖励", 180, 60, () =>
-            {
-                Object.Destroy(layer.gameObject);
-                if (done != null) done();
-            }, 0, -285);
+            view.BindAction(0, () => { view.Close(); done?.Invoke(); });
+            view.Open();
         }
 
-        public static void ShowCardDetail(IApp app, CardData d)
+        public static void ShowEventOverlay(IApp app, Action done)
         {
-            RectTransform layer = Ui.Node(app.LayerPopup, "detail");
-            Ui.Blocker(layer, 170, () => Object.Destroy(layer.gameObject));
-            Ui.Panel(layer, 900, 640);
-            CardView.BuildCard(layer, d, 1.5f, -240f, 0f);
-            Ui.Label(layer, d.name, 36, C.gold, 160, 240, true);
-
-            if (d.type == CardType.Minion)
-                Ui.Label(layer, "费用 " + d.cost + " · 攻击 " + d.atk + " · 血量 " + d.hp, 26, C.text, 160, 180);
-            else
-                Ui.Label(layer, "费用 " + d.cost + " · 服务牌", 26, C.text, 160, 180);
-
-            float y = 110f;
-            Kw[] kws = d.kws ?? new Kw[0];
-            foreach (Kw k in kws)
+            EventDef definition = Content.PickEvent(app.Run);
+            if (definition == null) { done?.Invoke(); return; }
+            PopupView view = app.Overlays.Event;
+            view.Title.text = definition.title;
+            view.Body.text = definition.text;
+            Ui.SetSprite(view.Illustration, definition.art);
+            for (int i = 0; i < view.Actions.Length; i++)
             {
-                Ui.Pic(layer, Ui.KwIcon[k], 36, 36, 20, y);
-                Ui.Label(layer, "【" + Kws.Name(k) + "】" + Kws.Desc(k), 20, C.text, 230, y);
-                y -= 52f;
+                int index = i;
+                view.Actions[i].gameObject.SetActive(i < definition.options.Length);
+                if (i >= definition.options.Length) continue;
+                view.BindAction(i, () =>
+                {
+                    view.Close();
+                    PopupView result = app.Overlays.EventResult;
+                    result.Title.text = definition.title;
+                    result.Body.text = Content.ApplyEvent(app.Run, definition, index);
+                    result.BindAction(0, () => { result.Close(); done?.Invoke(); });
+                    result.Open();
+                }, definition.options[i].Format(definition.options[i].label));
             }
-            if (!string.IsNullOrEmpty(d.text)) Ui.Label(layer, d.text, 20, C.dim, 160, y - 20f);
-            Ui.Label(layer, "（点击空白处关闭）", 18, C.dim, 160, -260);
+            view.Open();
         }
 
-        public static void ShowFuseConfirm(IApp app, FusePreviewData p, System.Action onConfirm, System.Action onCancel)
+        public static void ShowChestOverlay(IApp app, Action done)
         {
-            RectTransform layer = Ui.Node(app.LayerPopup, "fusePreview");
-            Ui.Blocker(layer, 200);
-            Ui.Panel(layer, 760, 560);
-            Ui.Label(layer, "融 合 预 览", 36, C.gold, 0, 220, true);
-
-            CardData data = new CardData
+            PopupView view = app.Overlays.Chest;
+            CardDef definition = Content.OpenChest(app.Run);
+            view.Cards[0].gameObject.SetActive(definition != null);
+            view.Hint.text = definition != null ? Ui.RarityText(definition.rarity) : "";
+            if (definition != null)
             {
-                name = p.name,
-                cost = 0,
-                atk = p.atk,
-                hp = p.hp,
-                kws = p.kws,
-                artIds = p.artIds,
-                type = CardType.Minion,
-                rarity = 2,
-                text = string.Empty,
-            };
-            CardView.BuildCard(layer, data, 1.1f, -180f, -10f);
-            Ui.Label(layer, "产物：" + p.name, 28, C.text, 150, 90, true);
-            Ui.Label(layer, "攻击 " + p.atk + " / 血量 " + p.hp, 24, C.text, 150, 40);
-
-            List<string> names = new List<string>();
-            if (p.kws != null) foreach (Kw k in p.kws) names.Add(Kws.Name(k));
-            string kwText = names.Count > 0 ? string.Join("、", names.ToArray()) : "无";
-            Ui.Label(layer, "词条：" + kwText, 22, C.blue, 150, -10);
-            Ui.Label(layer, p.costText, 22, C.red, 150, -60);
-
-            Ui.Btn(layer, "确认融合", 200, 66, () =>
-            {
-                Object.Destroy(layer.gameObject);
-                if (onConfirm != null) onConfirm();
-            }, -130, -210);
-            Ui.Btn(layer, "取消", 160, 66, () =>
-            {
-                Object.Destroy(layer.gameObject);
-                if (onCancel != null) onCancel();
-            }, 120, -210);
+                CardData data = CardView.FromDef(definition);
+                view.Body.text = "你获得了「" + definition.name + "」";
+                view.Cards[0].Bind(data);
+                Ui.On(view.Cards[0].gameObject, () => ShowCardDetail(app, data));
+                view.Hint.color = Ui.Rarity(definition.rarity);
+            }
+            view.Body.text = "卡组已满（上限 " + Rules.DeckMax + " 张），宝箱里的牌散落一地。";
+            view.BindAction(0, () => { view.Close(); done?.Invoke(); });
+            view.Open();
         }
 
-        public static void ShowResultOverlay(IApp app, bool win)
+        public static void ShowAltarOverlay(IApp app, Action done)
         {
-            RectTransform layer = Ui.Node(app.LayerPopup, "result");
-            Ui.Blocker(layer, 235);
-            Ui.Pic(layer, win ? "结算_胜利插图" : "结算_失败插图", 1080, 720, 0, 60);
-            Ui.Label(layer, win ? "旅 途 胜 利" : "英雄倒下了…", 56, win ? C.gold : C.red, 0, -300, true);
-            Ui.Label(layer,
-                win ? "融合暴君已被击败，你的战队走完了这段旅途。"
-                    : "失败不是终点——牌池与经验都会留下（demo 中先重新出发）。",
-                24, C.text, 0, -360);
-            Ui.Btn(layer, "再来一局", 220, 70, () => app.NewRun(), 0, -440);
+            PopupView view = app.Overlays.Altar;
+            int materials = 0;
+            foreach (CardInst card in app.Run.deck) if (card.CanBeMaterial) materials++;
+            bool mustFuse = materials >= 2;
+            view.Body.text = mustFuse
+                ? "免费融合一次（必须先完成一次融合才能离开）：点选两张随从卡，数值与词条永久继承（卡组 -1）"
+                : "免费融合一次：点选两张随从卡，数值与词条永久继承（卡组 -1）";
+            List<int> picked = new List<int>();
+            Dictionary<int, CardPresenter> views = new Dictionary<int, CardPresenter>();
+            Ui.Clear(view.Content);
+            for (int i = 0; i < app.Run.deck.Count; i++)
+            {
+                CardInst card = app.Run.deck[i];
+                RectTransform rect = CardView.BuildCard(view.CardPrefab, view.Content, CardView.InstToData(card), .78f,
+                    (i % 8 - 3.5f) * 178, 250 - i / 8 * 250);
+                CardPresenter presenter = rect.GetComponent<CardPresenter>();
+                views[card.iid] = presenter;
+                if (!card.CanBeMaterial) Ui.SetGray(rect.gameObject, true);
+                Ui.On(rect.gameObject, () =>
+                {
+                    if (!card.CanBeMaterial) { Toast(app, "只能融合随从卡"); return; }
+                    if (picked.Contains(card.iid)) picked.Remove(card.iid);
+                    else if (picked.Count < 2) picked.Add(card.iid);
+                    foreach (var pair in views) pair.Value.Selection.SetActive(picked.Contains(pair.Key));
+                    view.Hint.text = "已选 " + picked.Count + "/2";
+                });
+            }
+            view.Hint.text = "已选 0/2";
+            view.BindAction(0, () =>
+            {
+                if (picked.Count < 2) { Toast(app, "请先选择两张随从卡"); return; }
+                CardInst a = app.Run.Find(picked[0]), b = app.Run.Find(picked[1]);
+                if (a == null || b == null) return;
+                CardInst preview = DB.FuseCards(a, b, 0);
+                ShowFuseConfirm(app, new FusePreviewData { name = preview.name, atk = preview.atk, hp = preview.hp,
+                    kws = preview.kws, artIds = preview.artIds, costText = "祭坛融合：免费，产物永久保留" }, () =>
+                {
+                    CardInst product = Content.AltarFuse(app.Run, picked[0], picked[1]);
+                    view.Close();
+                    done?.Invoke();
+                    if (product != null) Toast(app, "融合成功！获得「" + product.name + "」");
+                }, null);
+            });
+            view.BindAction(1, () =>
+            {
+                if (mustFuse && !app.Run.altarDone) { Toast(app, "祭坛要求先完成一次融合"); return; }
+                view.Close(); done?.Invoke();
+            });
+            view.Actions[1].interactable = !mustFuse || app.Run.altarDone;
+            view.Open();
         }
 
-        public static void Toast(IApp app, string msg, float y = -260)
+        public static void ShowCardDetail(IApp app, CardData data)
         {
-            RectTransform layer = Ui.Node(app.LayerPopup, "toast");
-            float w = Mathf.Max(300f, msg.Length * 26f + 80f);
-            RectTransform bg = Ui.Panel(layer, w, 60, 0, y);
-            Ui.Label(bg, msg, 24, C.gold, 0, 0, true);
-            Object.Destroy(layer.gameObject, 1.2f);
+            PopupView view = app.Overlays.Detail;
+            view.Cards[0].Bind(data);
+            view.Title.text = data.name;
+            view.Body.text = data.type == CardType.Minion
+                ? "费用 " + data.cost + " · 攻击 " + data.atk + " · 血量 " + data.hp + (data.level > 0 ? " · 升级 +" + data.level : "")
+                : "费用 " + data.cost + " · " + (data.type == CardType.Field ? "场地牌" : "服务牌");
+            List<string> lines = new List<string>();
+            foreach (Kw kw in data.kws ?? new Kw[0]) lines.Add("【" + Kws.Name(kw) + "】" + Kws.Desc(kw));
+            if (!string.IsNullOrEmpty(data.text)) lines.Add(data.text);
+            view.Extra.text = string.Join("\n", lines);
+            view.BindBlocker(view.Close);
+            view.Open();
+        }
+
+        public static void ShowFuseConfirm(IApp app, FusePreviewData preview, Action confirm, Action cancel)
+        {
+            PopupView view = app.Overlays.Fuse;
+            view.Cards[0].Bind(new CardData { name = preview.name, cost = -1, atk = preview.atk, hp = preview.hp,
+                kws = preview.kws, artIds = preview.artIds, type = CardType.Minion, rarity = 2 });
+            view.Body.text = "产物：" + preview.name + "\n攻击 " + preview.atk + " / 血量 " + preview.hp;
+            view.Hint.text = CardView.KwLines(preview.kws);
+            view.Extra.text = preview.costText;
+            view.BindAction(0, () => { view.Close(); confirm?.Invoke(); });
+            view.BindAction(1, () => { view.Close(); cancel?.Invoke(); });
+            view.Open();
+        }
+
+        public static void ShowResultOverlay(GameRoot app, bool win, Action nextChapter = null, bool awardUnlock = true)
+        {
+            PopupView view = app.Overlays.Result;
+            Ui.SetSprite(view.Illustration, win ? ArtIds.ArtWin : ArtIds.ArtLose);
+            view.Title.text = win ? "旅 途 胜 利" : "英雄倒下了…";
+            view.Title.color = win ? C.gold : C.red;
+            view.Body.text = win ? "守夜人已被击败，你的战队走完了这段旅途。"
+                : awardUnlock ? "失败不是终点——牌池里会留下新的东西。" : "本次探索结束。";
+            if (awardUnlock)
+            {
+                bool unlocked = Meta.AddUnlock();
+                string unlockName = Meta.NextUnlockName();
+                view.Hint.text = unlocked
+                    ? "局外解锁 +1" + (unlockName != null ? "：新内容「" + unlockName + "」将出现在后续奖励中" : "")
+                    : "局外解锁 " + Meta.Unlocks + "/" + Rules.UnlockTotal;
+            }
+            else
+            {
+                view.Hint.text = nextChapter != null ? "前往封灯渡，查看伙伴兽牌并完成守灯。" : "可以重新开始第一章。";
+            }
+            string actionLabel = nextChapter != null ? "进入第二章" : awardUnlock ? null : "再来一局";
+            view.BindAction(0, nextChapter ?? app.NewRun, actionLabel);
+            view.Open();
+        }
+
+        public static void ShowDeck(IApp app)
+        {
+            PopupView view = app.Overlays.Deck;
+            view.Title.text = "我的卡组（" + app.Run.deck.Count + "/" + Rules.DeckMax + " 张）— 点击卡牌看详情";
+            Ui.Clear(view.Content);
+            for (int i = 0; i < app.Run.deck.Count; i++)
+            {
+                CardData data = CardView.InstToData(app.Run.deck[i]);
+                RectTransform card = CardView.BuildCard(view.CardPrefab, view.Content, data, .8f,
+                    (i % 8 - 3.5f) * 172, 190 - i / 8 * 250);
+                Ui.On(card.gameObject, () => ShowCardDetail(app, data));
+            }
+            view.BindAction(0, view.Close);
+            view.BindBlocker(view.Close);
+            view.Open();
+        }
+
+        public static void Toast(IApp app, string message, float y = -260)
+        {
+            app.Overlays.ShowToast(message, y);
         }
     }
 }

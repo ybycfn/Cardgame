@@ -1,0 +1,59 @@
+{
+  "nodes": [
+    { "id": "c2_start", "kind": 0, "label": "北门余火", "x": -790, "y": -80, "next": ["c2_dike"] },
+    { "id": "c2_dike", "kind": 1, "encId": "c2_dike", "label": "残堤截击", "x": -545, "y": -80, "next": ["c2_chain", "c2_camp"] },
+    { "id": "c2_chain", "kind": 2, "encId": "c2_chain", "label": "铁索关 · 精英", "x": -255, "y": 110, "next": ["c2_registry"] },
+    { "id": "c2_camp", "kind": 4, "label": "背风营地 · 整备", "x": -255, "y": -265, "next": ["c2_registry"] },
+    { "id": "c2_registry", "kind": 3, "label": "渡口名册", "x": 50, "y": -80, "next": ["c2_lamp"] },
+    { "id": "c2_lamp", "kind": 1, "encId": "c2_lamp", "label": "旧灯台 · 守灯", "x": 350, "y": -80, "next": ["c2_gate"] },
+    { "id": "c2_gate", "kind": 7, "encId": "c2_gate", "label": "封灯船闸 · 首领", "x": 680, "y": -80, "next": [] }
+  ],
+  "encounters": [
+    {
+      "id": "c2_dike", "name": "残堤截击", "heroHp": 18, "heroArt": "敌人_石像守卫",
+      "waves": [
+        { "turn": 0, "units": [{ "defId": "e_stone", "lane": 0, "row": 0 }, { "defId": "e_goblin", "lane": 2, "row": 0 }] },
+        { "turn": 2, "units": [{ "defId": "e_hound", "lane": 2, "row": 1 }] },
+        { "turn": 4, "units": [{ "defId": "e_stormwolf", "lane": 1, "row": 1 }] }
+      ]
+    },
+    {
+      "id": "c2_chain", "name": "铁索关", "heroHp": 22, "heroArt": "敌人_融核雕像", "isElite": true,
+      "preTerrain": [{ "side": 0, "isRow": false, "idx": 2, "kind": 1 }],
+      "waves": [
+        { "turn": 0, "units": [{ "defId": "e_core", "lane": 1, "row": 0 }, { "defId": "e_hound", "lane": 0, "row": 0 }] },
+        { "turn": 1, "units": [{ "defId": "e_spider", "lane": 2, "row": 0 }] },
+        { "turn": 3, "units": [{ "defId": "e_stormwolf", "lane": 0, "row": 1 }] }
+      ]
+    },
+    {
+      "id": "c2_lamp", "name": "白潮", "heroArt": "敌人_毒蛛",
+      "waves": [
+        { "turn": 0, "units": [{ "defId": "e_goblin", "lane": 1, "row": 0 }, { "defId": "e_spider", "lane": 0, "row": 0 }] },
+        { "turn": 1, "units": [{ "defId": "e_goblin", "lane": 2, "row": 1 }] },
+        { "turn": 2, "units": [{ "defId": "e_hound", "lane": 1, "row": 1 }] }
+      ]
+    },
+    {
+      "id": "c2_gate", "name": "封灯官", "heroHp": 28, "heroArt": "敌人_融核雕像", "bossBg": true,
+      "waves": [
+        { "turn": 0, "units": [{ "defId": "e_stone", "lane": 1, "row": 0 }, { "defId": "e_goblin", "lane": 2, "row": 0 }] },
+        { "turn": 2, "units": [{ "defId": "e_spider", "lane": 2, "row": 1 }] },
+        { "turn": 4, "units": [{ "defId": "e_core", "lane": 0, "row": 0 }] },
+        { "turn": 6, "units": [{ "defId": "e_stormwolf", "lane": 2, "row": 1 }] }
+      ]
+    }
+  ],
+  "holdLane": 1,
+  "holdRounds": 3,
+  "holdRequired": 2,
+  "registryHeal": 7,
+  "firstCurse": 2,
+  "delayedCurse": 3,
+  "curseInterval": 2,
+  "phaseThreshold": 50,
+  "baseCurseDamage": 4,
+  "finalCurseDamage": 3,
+  "baseCurseMasks": [1, 4, 2],
+  "finalCurseMasks": [3, 6, 5]
+}

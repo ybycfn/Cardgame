@@ -1,0 +1,373 @@
+{
+    "units": [
+        {
+            "id": "e_goblin",
+            "name": "哥布林杂兵",
+            "species": "哥",
+            "type": 0,
+            "cost": 1,
+            "atk": 1,
+            "hp": 2,
+            "kws": [],
+            "rarity": 0,
+            "art": "敌人_哥布林杂兵",
+            "text": "",
+            "battlecryKey": "",
+            "deathrattleKey": "",
+            "spell": 0,
+            "unlock": 0
+        },
+        {
+            "id": "e_stone",
+            "name": "石像守卫",
+            "species": "像",
+            "type": 0,
+            "cost": 2,
+            "atk": 1,
+            "hp": 5,
+            "kws": [
+                0
+            ],
+            "rarity": 0,
+            "art": "敌人_石像守卫",
+            "text": "",
+            "battlecryKey": "",
+            "deathrattleKey": "",
+            "spell": 0,
+            "unlock": 0
+        },
+        {
+            "id": "e_hound",
+            "name": "腐骸犬",
+            "species": "犬",
+            "type": 0,
+            "cost": 2,
+            "atk": 3,
+            "hp": 2,
+            "kws": [],
+            "rarity": 0,
+            "art": "敌人_腐骸犬",
+            "text": "",
+            "battlecryKey": "",
+            "deathrattleKey": "",
+            "spell": 0,
+            "unlock": 0
+        },
+        {
+            "id": "e_stormwolf",
+            "name": "疾风狼",
+            "species": "风",
+            "type": 0,
+            "cost": 3,
+            "atk": 2,
+            "hp": 2,
+            "kws": [
+                6
+            ],
+            "rarity": 2,
+            "art": "敌人_疾风狼",
+            "text": "",
+            "battlecryKey": "",
+            "deathrattleKey": "",
+            "spell": 0,
+            "unlock": 0
+        },
+        {
+            "id": "e_spider",
+            "name": "毒蛛",
+            "species": "蛛",
+            "type": 0,
+            "cost": 2,
+            "atk": 2,
+            "hp": 3,
+            "kws": [],
+            "rarity": 0,
+            "art": "敌人_毒蛛",
+            "text": "",
+            "battlecryKey": "",
+            "deathrattleKey": "",
+            "spell": 0,
+            "unlock": 0
+        },
+        {
+            "id": "e_imp",
+            "name": "恶魔爪牙",
+            "species": "魔",
+            "type": 0,
+            "cost": 2,
+            "atk": 2,
+            "hp": 2,
+            "kws": [],
+            "rarity": 0,
+            "art": "敌人_恶魔爪牙",
+            "text": "",
+            "battlecryKey": "",
+            "deathrattleKey": "",
+            "spell": 0,
+            "unlock": 0
+        },
+        {
+            "id": "e_core",
+            "name": "融核雕像",
+            "species": "核",
+            "type": 0,
+            "cost": 3,
+            "atk": 3,
+            "hp": 5,
+            "kws": [
+                0,
+                5
+            ],
+            "rarity": 2,
+            "art": "敌人_融核雕像",
+            "text": "",
+            "battlecryKey": "",
+            "deathrattleKey": "",
+            "spell": 0,
+            "unlock": 0
+        }
+    ],
+    "encounters": [
+        {
+            "id": "n1",
+            "name": "哥布林巡逻队",
+            "heroHp": 12,
+            "heroArt": "敌人_哥布林杂兵",
+            "bossBg": false,
+            "isElite": false,
+            "preTerrain": [],
+            "waves": [
+                {
+                    "turn": 0,
+                    "units": [
+                        {
+                            "defId": "e_goblin",
+                            "lane": 1,
+                            "row": 0
+                        }
+                    ]
+                },
+                {
+                    "turn": 1,
+                    "units": [
+                        {
+                            "defId": "e_goblin",
+                            "lane": 0,
+                            "row": 0
+                        }
+                    ]
+                },
+                {
+                    "turn": 2,
+                    "units": [
+                        {
+                            "defId": "e_goblin",
+                            "lane": 2,
+                            "row": 0
+                        }
+                    ]
+                }
+            ],
+            "bossFuseTurns": []
+        },
+        {
+            "id": "n2a",
+            "name": "石像与猎犬",
+            "heroHp": 16,
+            "heroArt": "敌人_石像守卫",
+            "bossBg": false,
+            "isElite": false,
+            "preTerrain": [],
+            "waves": [
+                {
+                    "turn": 0,
+                    "units": [
+                        {
+                            "defId": "e_stone",
+                            "lane": 1,
+                            "row": 0
+                        },
+                        {
+                            "defId": "e_hound",
+                            "lane": 0,
+                            "row": 0
+                        }
+                    ]
+                },
+                {
+                    "turn": 1,
+                    "units": [
+                        {
+                            "defId": "e_hound",
+                            "lane": 2,
+                            "row": 0
+                        }
+                    ]
+                }
+            ],
+            "bossFuseTurns": []
+        },
+        {
+            "id": "n3",
+            "name": "腐骸犬群",
+            "heroHp": 16,
+            "heroArt": "敌人_腐骸犬",
+            "bossBg": false,
+            "isElite": false,
+            "preTerrain": [],
+            "waves": [
+                {
+                    "turn": 0,
+                    "units": [
+                        {
+                            "defId": "e_hound",
+                            "lane": 0,
+                            "row": 0
+                        },
+                        {
+                            "defId": "e_hound",
+                            "lane": 1,
+                            "row": 0
+                        },
+                        {
+                            "defId": "e_hound",
+                            "lane": 2,
+                            "row": 0
+                        }
+                    ]
+                },
+                {
+                    "turn": 1,
+                    "units": [
+                        {
+                            "defId": "e_stormwolf",
+                            "lane": 1,
+                            "row": 1
+                        }
+                    ]
+                }
+            ],
+            "bossFuseTurns": []
+        },
+        {
+            "id": "elite",
+            "name": "精英·毒巢",
+            "heroHp": 24,
+            "heroArt": "敌人_毒蛛",
+            "bossBg": false,
+            "isElite": true,
+            "preTerrain": [
+                {
+                    "side": 0,
+                    "isRow": false,
+                    "idx": 1,
+                    "kind": 0
+                }
+            ],
+            "waves": [
+                {
+                    "turn": 0,
+                    "units": [
+                        {
+                            "defId": "e_spider",
+                            "lane": 0,
+                            "row": 0
+                        },
+                        {
+                            "defId": "e_spider",
+                            "lane": 2,
+                            "row": 0
+                        }
+                    ]
+                },
+                {
+                    "turn": 1,
+                    "units": [
+                        {
+                            "defId": "e_core",
+                            "lane": 1,
+                            "row": 0
+                        }
+                    ]
+                },
+                {
+                    "turn": 2,
+                    "units": [
+                        {
+                            "defId": "e_spider",
+                            "lane": 1,
+                            "row": 1
+                        }
+                    ]
+                }
+            ],
+            "bossFuseTurns": []
+        },
+        {
+            "id": "boss",
+            "name": "守夜人",
+            "heroHp": 30,
+            "heroArt": "首领_守夜人",
+            "bossBg": true,
+            "isElite": false,
+            "preTerrain": [],
+            "waves": [
+                {
+                    "turn": 0,
+                    "units": [
+                        {
+                            "defId": "e_core",
+                            "lane": 1,
+                            "row": 0
+                        },
+                        {
+                            "defId": "e_imp",
+                            "lane": 0,
+                            "row": 0
+                        },
+                        {
+                            "defId": "e_imp",
+                            "lane": 2,
+                            "row": 0
+                        }
+                    ]
+                },
+                {
+                    "turn": 2,
+                    "units": [
+                        {
+                            "defId": "e_imp",
+                            "lane": 1,
+                            "row": 1
+                        }
+                    ]
+                },
+                {
+                    "turn": 5,
+                    "units": [
+                        {
+                            "defId": "e_imp",
+                            "lane": 0,
+                            "row": 0
+                        }
+                    ]
+                },
+                {
+                    "turn": 8,
+                    "units": [
+                        {
+                            "defId": "e_imp",
+                            "lane": 2,
+                            "row": 0
+                        }
+                    ]
+                }
+            ],
+            "bossFuseTurns": [
+                3,
+                6,
+                9
+            ]
+        }
+    ]
+}

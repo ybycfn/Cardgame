@@ -1,0 +1,1392 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &-8850903609265683038
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Side rail
+  m_Shader: {fileID: 4800000, guid: a09686bce52431a449785f913c5c5a2b, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Dissolve: 0
+    - _DstBlend: 0
+    - _GlowShape: 0
+    - _Opacity: 1
+    - _Pulse: 0
+    - _SrcBlend: 1
+    - _Stone: 0.85
+    - _TerrainPattern: 0
+    - _ZWrite: 1
+    m_Colors:
+    - _EdgeColor: {r: 1, g: 0.72, b: 0.26999995, a: 1}
+    - _Tint: {r: 0.36078432, g: 0.45490196, b: 0.56078434, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
+--- !u!21 &-8774491829494767656
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Rune Inlay (Boss)
+  m_Shader: {fileID: 4800000, guid: a09686bce52431a449785f913c5c5a2b, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Dissolve: 0
+    - _DstBlend: 0
+    - _GlowShape: 0
+    - _Opacity: 1
+    - _Pulse: 0
+    - _SrcBlend: 1
+    - _Stone: 0.65
+    - _TerrainPattern: 0
+    - _ZWrite: 1
+    m_Colors:
+    - _EdgeColor: {r: 1, g: 0.72, b: 0.26999995, a: 1}
+    - _Tint: {r: 0.5882353, g: 0.49803922, b: 0.7411765, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
+--- !u!21 &-8005376957272809515
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Rune Inlay
+  m_Shader: {fileID: 4800000, guid: a09686bce52431a449785f913c5c5a2b, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Dissolve: 0
+    - _DstBlend: 0
+    - _GlowShape: 0
+    - _Opacity: 1
+    - _Pulse: 0
+    - _SrcBlend: 1
+    - _Stone: 0.65
+    - _TerrainPattern: 0
+    - _ZWrite: 1
+    m_Colors:
+    - _EdgeColor: {r: 1, g: 0.72, b: 0.26999995, a: 1}
+    - _Tint: {r: 0.40784314, g: 0.4862745, b: 0.60784316, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
+--- !u!21 &-6163163779302954725
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Enemy Tile (Boss)
+  m_Shader: {fileID: 4800000, guid: a09686bce52431a449785f913c5c5a2b, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Dissolve: 0
+    - _DstBlend: 0
+    - _GlowShape: 0
+    - _Opacity: 1
+    - _Pulse: 0
+    - _SrcBlend: 1
+    - _Stone: 0.68
+    - _TerrainPattern: 0
+    - _ZWrite: 1
+    m_Colors:
+    - _EdgeColor: {r: 1, g: 0.72, b: 0.26999995, a: 1}
+    - _Tint: {r: 0.36078432, g: 0.23137255, b: 0.37254903, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
+--- !u!21 &-5487855926266696004
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Foundation
+  m_Shader: {fileID: 4800000, guid: a09686bce52431a449785f913c5c5a2b, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Dissolve: 0
+    - _DstBlend: 0
+    - _GlowShape: 0
+    - _Opacity: 1
+    - _Pulse: 0
+    - _SrcBlend: 1
+    - _Stone: 0.95
+    - _TerrainPattern: 0
+    - _ZWrite: 1
+    m_Colors:
+    - _EdgeColor: {r: 1, g: 0.72, b: 0.26999995, a: 1}
+    - _Tint: {r: 0.10980392, g: 0.1764706, b: 0.24705882, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
+--- !u!21 &-4982553775163845778
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Player Tile
+  m_Shader: {fileID: 4800000, guid: a09686bce52431a449785f913c5c5a2b, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Dissolve: 0
+    - _DstBlend: 0
+    - _GlowShape: 0
+    - _Opacity: 1
+    - _Pulse: 0
+    - _SrcBlend: 1
+    - _Stone: 0.68
+    - _TerrainPattern: 0
+    - _ZWrite: 1
+    m_Colors:
+    - _EdgeColor: {r: 1, g: 0.72, b: 0.26999995, a: 1}
+    - _Tint: {r: 0.19607843, g: 0.29411766, b: 0.36862746, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
+--- !u!21 &-4943928992339764791
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Lane seal
+  m_Shader: {fileID: 4800000, guid: a09686bce52431a449785f913c5c5a2b, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Dissolve: 0
+    - _DstBlend: 0
+    - _GlowShape: 0
+    - _Opacity: 1
+    - _Pulse: 0
+    - _SrcBlend: 1
+    - _Stone: 0
+    - _TerrainPattern: 0
+    - _ZWrite: 1
+    m_Colors:
+    - _EdgeColor: {r: 1, g: 0.72, b: 0.26999995, a: 1}
+    - _Tint: {r: 0.9098039, g: 0.6431373, b: 0.3764706, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
+--- !u!43 &-4809169980780395826
+Mesh:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Chamfered stone
+  serializedVersion: 12
+  m_SubMeshes:
+  - serializedVersion: 2
+    firstByte: 0
+    indexCount: 72
+    topology: 0
+    baseVertex: 0
+    firstVertex: 0
+    vertexCount: 56
+    localAABB:
+      m_Center: {x: 0, y: 0, z: 0}
+      m_Extent: {x: 0.5, y: 0.5, z: 0.5}
+  m_Shapes:
+    vertices: []
+    shapes: []
+    channels: []
+    fullWeights: []
+  m_BindPose: []
+  m_BoneNameHashes: 
+  m_RootBoneNameHash: 0
+  m_BonesAABB: []
+  m_VariableBoneCountWeights:
+    m_Data: 
+  m_MeshCompression: 0
+  m_IsReadable: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
+  m_IndexFormat: 0
+  m_IndexBuffer: 0000010002000300040005000300050006000700080009000a000b000c000a000c000d000e000f001000110012001300110013001400150016001700180019001a0018001a001b001c001d001e001f00200021001f00210022002300240025002600270028002600280029002a002b002c002d002e002f002d002f003000310032003300340035003600340036003700y
+  m_VertexData:
+    serializedVersion: 3
+    m_VertexCount: 56
+    m_Channels:
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 12
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 24
+      format: 0
+      dimension: 2
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    m_DataSize: 1792
+    _typelessdata: 000000000000003f00000000000000000000803f000000000000000000000000e17ad43e0000003f000000bf000000000000803f000000000000000000000000e17ad4be0000003f000000bf000000000000803f000000000000000000000000e17ad4be000000bf000000bf0000000000000000000080bf0000000000000000e17ad43e000000bf000000bf0000000000000000000080bf0000000000000000e17ad43e0000003f000000bf0000000000000000000080bf0000000000000000e17ad4be0000003f000000bf0000000000000000000080bf0000000000000000000000000000003f00000000000000000000803f0000000000000000000000000000003f0000003fe17ad4be000000000000803f000000000000000000000000e17ad43e0000003f000000bf000000000000803f000000000000000000000000e17ad43e000000bf000000bff304353f00000000f30435bf00000000000000000000003f000000bfe17ad4bef304353f00000000f30435bf00000000000000000000003f0000003fe17ad4bef304353f00000000f30435bf0000000000000000e17ad43e0000003f000000bff304353f00000000f30435bf0000000000000000000000000000003f00000000000000000000803f0000000000000000000000000000003f0000003fe17ad43e000000000000803f0000000000000000000000000000003f0000003fe17ad4be000000000000803f0000000000000000000000000000003f000000bfe17ad4be0000803f000000000000000000000000000000000000003f000000bfe17ad43e0000803f000000000000000000000000000000000000003f0000003fe17ad43e0000803f000000000000000000000000000000000000003f0000003fe17ad4be0000803f00000000000000000000000000000000000000000000003f00000000000000000000803f000000000000000000000000e17ad43e0000003f0000003f000000000000803f0000000000000000000000000000003f0000003fe17ad43e000000000000803f0000000000000000000000000000003f000000bfe17ad43ef304353f00000080f304353f0000000000000000e17ad43e000000bf0000003ff304353f00000080f304353f0000000000000000e17ad43e0000003f0000003ff304353f00000080f304353f00000000000000000000003f0000003fe17ad43ef304353f00000080f304353f0000000000000000000000000000003f00000000000000000000803f000000000000000000000000e17ad4be0000003f0000003f000000000000803f000000000000000000000000e17ad43e0000003f0000003f000000000000803f000000000000000000000000e17ad43e000000bf0000003f00000000000000800000803f0000000000000000e17ad4be000000bf0000003f00000000000000800000803f0000000000000000e17ad4be0000003f0000003f00000000000000800000803f0000000000000000e17ad43e0000003f0000003f00000000000000800000803f0000000000000000000000000000003f00000000000000000000803f000000000000000000000000000000bf0000003fe17ad43e000000000000803f000000000000000000000000e17ad4be0000003f0000003f000000000000803f000000000000000000000000e17ad4be000000bf0000003ff30435bf00000000f304353f0000000000000000000000bf000000bfe17ad43ef30435bf00000000f304353f0000000000000000000000bf0000003fe17ad43ef30435bf00000000f304353f0000000000000000e17ad4be0000003f0000003ff30435bf00000000f304353f0000000000000000000000000000003f00000000000000000000803f000000000000000000000000000000bf0000003fe17ad4be000000000000803f000000000000000000000000000000bf0000003fe17ad43e000000000000803f000000000000000000000000000000bf000000bfe17ad43e000080bf00000000000000000000000000000000000000bf000000bfe17ad4be000080bf00000000000000000000000000000000000000bf0000003fe17ad4be000080bf00000000000000000000000000000000000000bf0000003fe17ad43e000080bf00000000000000000000000000000000000000000000003f00000000000000000000803f000000000000000000000000e17ad4be0000003f000000bf000000000000803f000000000000000000000000000000bf0000003fe17ad4be000000000000803f000000000000000000000000000000bf000000bfe17ad4bef30435bf00000000f30435bf0000000000000000e17ad4be000000bf000000bff30435bf00000000f30435bf0000000000000000e17ad4be0000003f000000bff30435bf00000000f30435bf0000000000000000000000bf0000003fe17ad4bef30435bf00000000f30435bf0000000000000000
+  m_CompressedMesh:
+    m_Vertices:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UV:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Normals:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Tangents:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Weights:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_NormalSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_TangentSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_FloatColors:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_BoneIndices:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Triangles:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UVInfo: 0
+  m_LocalAABB:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0.5, y: 0.5, z: 0.5}
+  m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
+  m_BakedConvexCollisionMesh: 
+  m_BakedTriangleCollisionMesh: 
+  'm_MeshMetrics[0]': 1
+  'm_MeshMetrics[1]': 1
+  m_MeshOptimizationFlags: 1
+  m_StreamData:
+    serializedVersion: 2
+    offset: 0
+    size: 0
+    path: 
+  m_MeshLodInfo:
+    serializedVersion: 2
+    m_LodSelectionCurve:
+      serializedVersion: 1
+      m_LodSlope: 0
+      m_LodBias: 0
+    m_NumLevels: 1
+    m_SubMeshes:
+    - serializedVersion: 2
+      m_Levels:
+      - serializedVersion: 1
+        m_IndexStart: 0
+        m_IndexCount: 0
+--- !u!21 &-2421557595151487712
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Enemy Rim
+  m_Shader: {fileID: 4800000, guid: a09686bce52431a449785f913c5c5a2b, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Dissolve: 0
+    - _DstBlend: 0
+    - _GlowShape: 0
+    - _Opacity: 1
+    - _Pulse: 0
+    - _SrcBlend: 1
+    - _Stone: 0.24
+    - _TerrainPattern: 0
+    - _ZWrite: 1
+    m_Colors:
+    - _EdgeColor: {r: 1, g: 0.72, b: 0.26999995, a: 1}
+    - _Tint: {r: 0.6901961, g: 0.5058824, b: 0.5411765, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
+--- !u!21 &-1959655624410405765
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Player Tile (Boss)
+  m_Shader: {fileID: 4800000, guid: a09686bce52431a449785f913c5c5a2b, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Dissolve: 0
+    - _DstBlend: 0
+    - _GlowShape: 0
+    - _Opacity: 1
+    - _Pulse: 0
+    - _SrcBlend: 1
+    - _Stone: 0.68
+    - _TerrainPattern: 0
+    - _ZWrite: 1
+    m_Colors:
+    - _EdgeColor: {r: 1, g: 0.72, b: 0.26999995, a: 1}
+    - _Tint: {r: 0.19607843, g: 0.25882354, b: 0.38431373, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
+--- !u!21 &-1564794383245125657
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Drifting snow
+  m_Shader: {fileID: 4800000, guid: a09686bce52431a449785f913c5c5a2b, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 3000
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Dissolve: 0
+    - _DstBlend: 1
+    - _GlowShape: 2
+    - _Opacity: 1
+    - _Pulse: 0
+    - _SrcBlend: 5
+    - _Stone: 0
+    - _TerrainPattern: 0
+    - _ZWrite: 0
+    m_Colors:
+    - _EdgeColor: {r: 1, g: 0.72, b: 0.26999995, a: 1}
+    - _Tint: {r: 0.6431373, g: 0.79607844, b: 0.92941177, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
+--- !u!21 &-1166676901495157771
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Frosted coping
+  m_Shader: {fileID: 4800000, guid: a09686bce52431a449785f913c5c5a2b, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Dissolve: 0
+    - _DstBlend: 0
+    - _GlowShape: 0
+    - _Opacity: 1
+    - _Pulse: 0
+    - _SrcBlend: 1
+    - _Stone: 0.66
+    - _TerrainPattern: 0
+    - _ZWrite: 1
+    m_Colors:
+    - _EdgeColor: {r: 1, g: 0.72, b: 0.26999995, a: 1}
+    - _Tint: {r: 0.44313726, g: 0.5764706, b: 0.6431373, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
+--- !u!21 &-1034464464306550611
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Center inlay (Boss)
+  m_Shader: {fileID: 4800000, guid: a09686bce52431a449785f913c5c5a2b, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Dissolve: 0
+    - _DstBlend: 0
+    - _GlowShape: 0
+    - _Opacity: 1
+    - _Pulse: 0
+    - _SrcBlend: 1
+    - _Stone: 0.6
+    - _TerrainPattern: 0
+    - _ZWrite: 1
+    m_Colors:
+    - _EdgeColor: {r: 1, g: 0.72, b: 0.26999995, a: 1}
+    - _Tint: {r: 0.69803923, g: 0.627451, b: 0.8039216, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
+--- !u!21 &-81761704567503326
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Enemy Tile
+  m_Shader: {fileID: 4800000, guid: a09686bce52431a449785f913c5c5a2b, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Dissolve: 0
+    - _DstBlend: 0
+    - _GlowShape: 0
+    - _Opacity: 1
+    - _Pulse: 0
+    - _SrcBlend: 1
+    - _Stone: 0.68
+    - _TerrainPattern: 0
+    - _ZWrite: 1
+    m_Colors:
+    - _EdgeColor: {r: 1, g: 0.72, b: 0.26999995, a: 1}
+    - _Tint: {r: 0.29803923, g: 0.26666668, b: 0.34117648, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
+--- !u!43 &4300000
+Mesh:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Battle Stage Surfaces
+  serializedVersion: 12
+  m_SubMeshes:
+  - serializedVersion: 2
+    firstByte: 0
+    indexCount: 6
+    topology: 0
+    baseVertex: 0
+    firstVertex: 0
+    vertexCount: 4
+    localAABB:
+      m_Center: {x: 0, y: 0, z: 0}
+      m_Extent: {x: 0.5, y: 0.5, z: 0}
+  m_Shapes:
+    vertices: []
+    shapes: []
+    channels: []
+    fullWeights: []
+  m_BindPose: []
+  m_BoneNameHashes: 
+  m_RootBoneNameHash: 0
+  m_BonesAABB: []
+  m_VariableBoneCountWeights:
+    m_Data: 
+  m_MeshCompression: 0
+  m_IsReadable: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
+  m_IndexFormat: 0
+  m_IndexBuffer: 000001000200000002000300y
+  m_VertexData:
+    serializedVersion: 3
+    m_VertexCount: 4
+    m_Channels:
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 12
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 24
+      format: 0
+      dimension: 4
+    - stream: 0
+      offset: 40
+      format: 0
+      dimension: 2
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    m_DataSize: 192
+    _typelessdata: 000000bf000000bf0000000000000000000000000000803f0000803f0000803f0000803f0000803f00000000000000000000003f000000bf0000000000000000000000000000803f0000803f0000803f0000803f0000803f0000803f000000000000003f0000003f0000000000000000000000000000803f0000803f0000803f0000803f0000803f0000803f0000803f000000bf0000003f0000000000000000000000000000803f0000803f0000803f0000803f0000803f000000000000803f
+  m_CompressedMesh:
+    m_Vertices:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UV:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Normals:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Tangents:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Weights:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_NormalSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_TangentSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_FloatColors:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_BoneIndices:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Triangles:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UVInfo: 0
+  m_LocalAABB:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0.5, y: 0.5, z: 0}
+  m_CookingOptions: 30
+  m_PreBakeConvexCollisionMesh: 0
+  m_PreBakeTriangleCollisionMesh: 0
+  m_BakedConvexCollisionMesh: 
+  m_BakedTriangleCollisionMesh: 
+  'm_MeshMetrics[0]': 1
+  'm_MeshMetrics[1]': 1
+  m_MeshOptimizationFlags: 1
+  m_StreamData:
+    serializedVersion: 2
+    offset: 0
+    size: 0
+    path: 
+  m_MeshLodInfo:
+    serializedVersion: 2
+    m_LodSelectionCurve:
+      serializedVersion: 1
+      m_LodSlope: 0
+      m_LodBias: 0
+    m_NumLevels: 1
+    m_SubMeshes:
+    - serializedVersion: 2
+      m_Levels:
+      - serializedVersion: 1
+        m_IndexStart: 0
+        m_IndexCount: 0
+--- !u!21 &96798656341394820
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Foundation (Boss)
+  m_Shader: {fileID: 4800000, guid: a09686bce52431a449785f913c5c5a2b, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Dissolve: 0
+    - _DstBlend: 0
+    - _GlowShape: 0
+    - _Opacity: 1
+    - _Pulse: 0
+    - _SrcBlend: 1
+    - _Stone: 0.95
+    - _TerrainPattern: 0
+    - _ZWrite: 1
+    m_Colors:
+    - _EdgeColor: {r: 1, g: 0.72, b: 0.26999995, a: 1}
+    - _Tint: {r: 0.14901961, g: 0.12156863, b: 0.23137255, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
+--- !u!21 &133565410074961370
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Hewn stone (Boss)
+  m_Shader: {fileID: 4800000, guid: a09686bce52431a449785f913c5c5a2b, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Dissolve: 0
+    - _DstBlend: 0
+    - _GlowShape: 0
+    - _Opacity: 1
+    - _Pulse: 0
+    - _SrcBlend: 1
+    - _Stone: 1
+    - _TerrainPattern: 0
+    - _ZWrite: 1
+    m_Colors:
+    - _EdgeColor: {r: 1, g: 0.72, b: 0.26999995, a: 1}
+    - _Tint: {r: 0.28235295, g: 0.2509804, b: 0.42352942, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
+--- !u!21 &385803949102974009
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Terrain Placeholder
+  m_Shader: {fileID: 4800000, guid: a09686bce52431a449785f913c5c5a2b, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 3000
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Dissolve: 0
+    - _DstBlend: 10
+    - _GlowShape: 0
+    - _Opacity: 1
+    - _Pulse: 0
+    - _SrcBlend: 5
+    - _Stone: 0
+    - _TerrainPattern: 0
+    - _ZWrite: 0
+    m_Colors:
+    - _EdgeColor: {r: 1, g: 0.72, b: 0.26999995, a: 1}
+    - _Tint: {r: 0.015686275, g: 0.03529412, b: 0.078431375, a: 0.6509804}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
+--- !u!21 &1122708542144784362
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Lane seal (Boss)
+  m_Shader: {fileID: 4800000, guid: a09686bce52431a449785f913c5c5a2b, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Dissolve: 0
+    - _DstBlend: 0
+    - _GlowShape: 0
+    - _Opacity: 1
+    - _Pulse: 0
+    - _SrcBlend: 1
+    - _Stone: 0
+    - _TerrainPattern: 0
+    - _ZWrite: 1
+    m_Colors:
+    - _EdgeColor: {r: 1, g: 0.72, b: 0.26999995, a: 1}
+    - _Tint: {r: 0.76862746, g: 0.6, b: 1, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
+--- !u!21 &2062788877078737257
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Center inlay
+  m_Shader: {fileID: 4800000, guid: a09686bce52431a449785f913c5c5a2b, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Dissolve: 0
+    - _DstBlend: 0
+    - _GlowShape: 0
+    - _Opacity: 1
+    - _Pulse: 0
+    - _SrcBlend: 1
+    - _Stone: 0.6
+    - _TerrainPattern: 0
+    - _ZWrite: 1
+    m_Colors:
+    - _EdgeColor: {r: 1, g: 0.72, b: 0.26999995, a: 1}
+    - _Tint: {r: 0.6117647, g: 0.70980394, b: 0.7490196, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
+--- !u!21 &2743188038439736441
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Frosted coping (Boss)
+  m_Shader: {fileID: 4800000, guid: a09686bce52431a449785f913c5c5a2b, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Dissolve: 0
+    - _DstBlend: 0
+    - _GlowShape: 0
+    - _Opacity: 1
+    - _Pulse: 0
+    - _SrcBlend: 1
+    - _Stone: 0.66
+    - _TerrainPattern: 0
+    - _ZWrite: 1
+    m_Colors:
+    - _EdgeColor: {r: 1, g: 0.72, b: 0.26999995, a: 1}
+    - _Tint: {r: 0.5254902, g: 0.47058824, b: 0.6901961, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
+--- !u!21 &3875586224524555096
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Hewn stone
+  m_Shader: {fileID: 4800000, guid: a09686bce52431a449785f913c5c5a2b, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Dissolve: 0
+    - _DstBlend: 0
+    - _GlowShape: 0
+    - _Opacity: 1
+    - _Pulse: 0
+    - _SrcBlend: 1
+    - _Stone: 1
+    - _TerrainPattern: 0
+    - _ZWrite: 1
+    m_Colors:
+    - _EdgeColor: {r: 1, g: 0.72, b: 0.26999995, a: 1}
+    - _Tint: {r: 0.2509804, g: 0.32941177, b: 0.42352942, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
+--- !u!21 &3945311641054443953
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Side rail (Boss)
+  m_Shader: {fileID: 4800000, guid: a09686bce52431a449785f913c5c5a2b, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Dissolve: 0
+    - _DstBlend: 0
+    - _GlowShape: 0
+    - _Opacity: 1
+    - _Pulse: 0
+    - _SrcBlend: 1
+    - _Stone: 0.85
+    - _TerrainPattern: 0
+    - _ZWrite: 1
+    m_Colors:
+    - _EdgeColor: {r: 1, g: 0.72, b: 0.26999995, a: 1}
+    - _Tint: {r: 0.41960785, g: 0.37254903, b: 0.5921569, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
+--- !u!21 &3975323260742156928
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Snowbound panorama
+  m_Shader: {fileID: 4800000, guid: a09686bce52431a449785f913c5c5a2b, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: 848a3e06e67ee4a4e80269ba3f353933, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Dissolve: 0
+    - _DstBlend: 0
+    - _GlowShape: 0
+    - _Opacity: 1
+    - _Pulse: 0
+    - _SrcBlend: 1
+    - _Stone: 0
+    - _TerrainPattern: 0
+    - _ZWrite: 1
+    m_Colors:
+    - _EdgeColor: {r: 1, g: 0.72, b: 0.26999995, a: 1}
+    - _Tint: {r: 0.5568628, g: 0.5921569, b: 0.7137255, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
+--- !u!21 &4303974166405772583
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Player Rim
+  m_Shader: {fileID: 4800000, guid: a09686bce52431a449785f913c5c5a2b, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Dissolve: 0
+    - _DstBlend: 0
+    - _GlowShape: 0
+    - _Opacity: 1
+    - _Pulse: 0
+    - _SrcBlend: 1
+    - _Stone: 0.24
+    - _TerrainPattern: 0
+    - _ZWrite: 1
+    m_Colors:
+    - _EdgeColor: {r: 1, g: 0.72, b: 0.26999995, a: 1}
+    - _Tint: {r: 0.4392157, g: 0.6627451, b: 0.74509805, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
+--- !u!21 &6531948774751036066
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Snowbound panorama (Boss)
+  m_Shader: {fileID: 4800000, guid: a09686bce52431a449785f913c5c5a2b, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: 6fd82b6ebe45e80419b2988839dfc608, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Dissolve: 0
+    - _DstBlend: 0
+    - _GlowShape: 0
+    - _Opacity: 1
+    - _Pulse: 0
+    - _SrcBlend: 1
+    - _Stone: 0
+    - _TerrainPattern: 0
+    - _ZWrite: 1
+    m_Colors:
+    - _EdgeColor: {r: 1, g: 0.72, b: 0.26999995, a: 1}
+    - _Tint: {r: 0.5568628, g: 0.5921569, b: 0.7137255, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

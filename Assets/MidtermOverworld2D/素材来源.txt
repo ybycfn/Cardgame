@@ -1,0 +1,4 @@
+冬季地形和 6 件场景摆件来自 Cole Foster 的 Voxel Winter Ruins Sprites & Tiles。
+CC0 1.0 Universal，完整条款见 LICENSE.txt。
+https://colefoster.itch.io/voxel-winter-ruins-pack
+木桥沿用项目 Resources/ChapterExploration/FrostedTimber.png。

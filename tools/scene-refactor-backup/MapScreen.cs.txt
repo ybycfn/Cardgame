@@ -1,0 +1,112 @@
+// 地图屏：构建分支节点图 + 顶栏状态 + 卡组查看
+using System.Collections;
+using System.Collections.Generic;
+using CardGame.Core;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace CardGame.UI
+{
+    public class MapScreen : MonoBehaviour
+    {
+        public void Show(IApp app)
+        {
+            RectTransform root = (RectTransform)transform;
+            root.gameObject.SetActive(true);
+            Ui.Clear(root);
+
+            Ui.Pic(root, ArtIds.BgMap, 1920, 1080);
+
+            // 路径连线
+            RectTransform lines = Ui.Node(root, "lines");
+            foreach (MapNode n in MapData.Nodes)
+            {
+                foreach (string nx in n.next)
+                {
+                    MapNode b = MapData.NodeBy(nx);
+                    if (b == null) continue;
+                    Ui.Line(lines, new Vector2(n.x, n.y), new Vector2(b.x, b.y), 6f, new Color32(120, 90, 60, 200));
+                }
+            }
+
+            List<string> nexts = new List<string>();
+            foreach (MapNode n in app.Run.NextNodes()) nexts.Add(n.id);
+
+            foreach (MapNode n in MapData.Nodes)
+            {
+                bool isNext = nexts.Contains(n.id);
+                bool isCleared = app.Run.cleared.Contains(n.id);
+
+                // 节点底座：可前往的节点用发光底，其余用普通底座
+                Ui.Pic(root, isNext ? ArtIds.MapNodeSelected : ArtIds.MapNodeBase,
+                    isNext ? 144f : 112f, isNext ? 138f : 105f, n.x, n.y);
+
+                Image icon = Ui.Pic(root, ArtIds.NodeIcon(n.kind), 96, 96, n.x, n.y);
+                Ui.Label(root, n.label, 20, C.text, n.x, n.y - 66f, true);
+
+                if (isNext)
+                {
+                    StartCoroutine(Pulse(icon.rectTransform));
+                    MapNode captured = n;
+                    Ui.On(icon.gameObject, () => app.EnterNode(captured.id));
+                }
+                else if (!isCleared)
+                {
+                    Ui.SetGray(icon.gameObject, true);
+                }
+
+                if (n.id == app.Run.currentNode)
+                    Ui.Pic(root, ArtIds.MapMarkerHere, 56, 56, n.x, n.y + 84f);
+            }
+
+            // 顶栏
+            RectTransform bar = Ui.Panel(root, 900, 84, 0, 486);
+            Image hp = Ui.Pic(bar, ArtIds.IconHp, 44, 44, -400, 0);
+            Ui.Label(hp.transform, app.Run.heroHp + "/" + app.Run.heroMax, 24, Color.white, 54, 0, true);
+            Ui.Label(bar, "卡组 " + app.Run.deck.Count + "/" + Rules.DeckMax + " 张", 24, C.text, -130, 0, true);
+            Ui.Label(bar, "解锁 " + Meta.Unlocks + "/" + Rules.UnlockTotal, 24, C.blue, 100, 0, true);
+            Ui.BtnSecondary(bar, "查看卡组", 200, 58, () => ShowDeck(app), 330, 0, 22);
+
+            Ui.Label(root, "选择发光的节点前进", 24, C.dim, 0, -440);
+        }
+
+        public void Hide()
+        {
+            StopAllCoroutines();
+            gameObject.SetActive(false);
+        }
+
+        private IEnumerator Pulse(RectTransform rt)
+        {
+            float t = 0f;
+            while (rt != null)
+            {
+                t += Time.deltaTime;
+                float k = (Mathf.Sin(t * Mathf.PI / 0.6f) + 1f) * 0.5f;
+                rt.localScale = Vector3.one * Mathf.Lerp(1f, 1.15f, k);
+                yield return null;
+            }
+        }
+
+        private void ShowDeck(IApp app)
+        {
+            RectTransform layer = Ui.Node(app.LayerPopup, "deckView");
+            Ui.Blocker(layer, 200, () => Object.Destroy(layer.gameObject));
+            Ui.Panel(layer, 1500, 900);
+            Ui.Label(layer, "我的卡组（" + app.Run.deck.Count + "/" + Rules.DeckMax + " 张）— 点击卡牌看详情", 30, C.gold, 0, 400, true);
+
+            List<CardInst> deck = app.Run.deck;
+            for (int i = 0; i < deck.Count; i++)
+            {
+                int col = i % 8, row = i / 8;
+                float x = (col - 3.5f) * 172f, y = 190f - row * 250f;
+                CardInst c = deck[i];
+                CardData d = CardView.InstToData(c);
+                RectTransform card = CardView.BuildCard(layer, d, 0.8f, x, y);
+                Ui.On(card.gameObject, () => Overlays.ShowCardDetail(app, d));
+            }
+
+            Ui.BtnSecondary(layer, "关闭", 200, 58, () => Object.Destroy(layer.gameObject), 0, -400);
+        }
+    }
+}

@@ -1,0 +1,587 @@
+fileFormatVersion: 2
+guid: b38258e421866594c89db8e4d7a3ccd9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5547576252413318559
+    second: FerryLamp_0
+  - first:
+      213: -673227003706765982
+    second: FerryLamp_1
+  - first:
+      213: 6909731559395203788
+    second: FerryLamp_2
+  - first:
+      213: -3520240550262890795
+    second: FerryLamp_3
+  - first:
+      213: 6809785460811348301
+    second: FerryLamp_4
+  - first:
+      213: -139405706513505124
+    second: FerryLamp_5
+  - first:
+      213: 2569163626088981193
+    second: FerryLamp_6
+  - first:
+      213: 4108922353694121888
+    second: FerryLamp_7
+  - first:
+      213: 2276221033178390594
+    second: FerryLamp_8
+  - first:
+      213: -5783059700263308236
+    second: FerryLamp_9
+  - first:
+      213: 8240007022145627963
+    second: FerryLamp_10
+  - first:
+      213: 6577811674103711066
+    second: FerryLamp_11
+  - first:
+      213: 2518959535081712537
+    second: FerryLamp_12
+  - first:
+      213: 7237414908410666906
+    second: FerryLamp_13
+  - first:
+      213: -2371914498817328093
+    second: FerryLamp_14
+  - first:
+      213: 2678775555367097261
+    second: FerryLamp_15
+  - first:
+      213: 2269097308853372680
+    second: FerryLamp_16
+  - first:
+      213: -2738098581325744933
+    second: FerryLamp_17
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FerryLamp_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16ae28e6acc0303b0800000000000000
+      internalID: -5547576252413318559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FerryLamp_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 405
+        width: 35
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26d8bd66b9738a6f0800000000000000
+      internalID: -673227003706765982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FerryLamp_2
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 495
+        width: 23
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cca9e037e3c44ef50800000000000000
+      internalID: 6909731559395203788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FerryLamp_3
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 428
+        width: 38
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5de97added7952fc0800000000000000
+      internalID: -3520240550262890795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FerryLamp_4
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 267
+        width: 38
+        height: 164
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d49b74cfbc7318e50800000000000000
+      internalID: 6809785460811348301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FerryLamp_5
+      rect:
+        serializedVersion: 2
+        x: 478
+        y: 455
+        width: 34
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c94a99f9f3bb01ef0800000000000000
+      internalID: -139405706513505124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FerryLamp_6
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 471
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c263e6b4b087a320800000000000000
+      internalID: 2569163626088981193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FerryLamp_7
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 483
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0af99955c13d50930800000000000000
+      internalID: 4108922353694121888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FerryLamp_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 319
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 240eed048f2c69f10800000000000000
+      internalID: 2276221033178390594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FerryLamp_9
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 319
+        width: 27
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 434bde2b7d17ebfa0800000000000000
+      internalID: -5783059700263308236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FerryLamp_10
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 325
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b37e6bdaab26a5270800000000000000
+      internalID: 8240007022145627963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FerryLamp_11
+      rect:
+        serializedVersion: 2
+        x: 447
+        y: 175
+        width: 32
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a558e5aedd4194b50800000000000000
+      internalID: 6577811674103711066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FerryLamp_12
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 199
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99be024e95425f220800000000000000
+      internalID: 2518959535081712537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FerryLamp_13
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 119
+        width: 24
+        height: 141
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9f1fe38386707460800000000000000
+      internalID: 7237414908410666906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FerryLamp_14
+      rect:
+        serializedVersion: 2
+        x: 446
+        y: 103
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32cf46c8454451fd0800000000000000
+      internalID: -2371914498817328093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FerryLamp_15
+      rect:
+        serializedVersion: 2
+        x: 492
+        y: 81
+        width: 20
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da3d7a2cc2cec2520800000000000000
+      internalID: 2678775555367097261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FerryLamp_16
+      rect:
+        serializedVersion: 2
+        x: 445
+        y: 85
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 807000feaf37d7f10800000000000000
+      internalID: 2269097308853372680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FerryLamp_17
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 47
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd4f31ce8d1500ad0800000000000000
+      internalID: -2738098581325744933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      FerryLamp_0: -5547576252413318559
+      FerryLamp_1: -673227003706765982
+      FerryLamp_10: 8240007022145627963
+      FerryLamp_11: 6577811674103711066
+      FerryLamp_12: 2518959535081712537
+      FerryLamp_13: 7237414908410666906
+      FerryLamp_14: -2371914498817328093
+      FerryLamp_15: 2678775555367097261
+      FerryLamp_16: 2269097308853372680
+      FerryLamp_17: -2738098581325744933
+      FerryLamp_2: 6909731559395203788
+      FerryLamp_3: -3520240550262890795
+      FerryLamp_4: 6809785460811348301
+      FerryLamp_5: -139405706513505124
+      FerryLamp_6: 2569163626088981193
+      FerryLamp_7: 4108922353694121888
+      FerryLamp_8: 2276221033178390594
+      FerryLamp_9: -5783059700263308236
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,20 @@
+{
+    "handMax": 8,
+    "openingDraw": 4,
+    "drawPerTurn": 2,
+    "energyBase": 2,
+    "energyMax": 10,
+    "battleFuseCost": 1,
+    "fuseKwLimit": 3,
+    "terrainRounds": 3,
+    "suddenDeathRound": 12,
+    "catalystBonus": 1,
+    "lavaDamage": 1,
+    "thornsDamage": 1,
+    "holyHeal": 1,
+    "rebornHp": 1,
+    "battlecryDamage": 2,
+    "deathrattleDraw": 1,
+    "battleFuseNeedsCatalyst": false,
+    "battleFuseInheritsKws": false
+}

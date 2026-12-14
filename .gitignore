@@ -19,6 +19,7 @@
 *.csproj
 *.unityproj
 *.sln
+*.slnx
 *.suo
 *.user
 *.userprefs
@@ -52,3 +53,5 @@ Thumbs.db
 Desktop.ini
 .DS_Store
 ~$*
+**/.obsidian/workspace.json
+**/.obsidian/workspace-mobile.json

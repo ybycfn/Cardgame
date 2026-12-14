@@ -1,0 +1,191 @@
+// 营地屏：三选一 —— 回心火 / 免费融合一次 / 升级 1 张牌（可叠加无上限）
+using System.Collections.Generic;
+using CardGame.Core;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace CardGame.UI
+{
+    public class CampScreen : MonoBehaviour
+    {
+        private IApp _app;
+        private string _mode;                 // null | "fuse" | "upgrade"
+        private readonly List<int> _picked = new List<int>();
+        private readonly Dictionary<int, RectTransform> _cards = new Dictionary<int, RectTransform>();
+        private RectTransform _grid;
+        private Text _hint;
+
+        public void Show(IApp app)
+        {
+            _app = app;
+            _mode = null;
+            _picked.Clear();
+            _cards.Clear();
+
+            RectTransform root = (RectTransform)transform;
+            root.gameObject.SetActive(true);
+            Ui.Clear(root);
+
+            Ui.Pic(root, ArtIds.BgCamp, 1920, 1080);
+            Run run = app.Run;
+
+            Ui.Panel(root, 1720, 96, 0, 480);
+            Ui.Label(root, "营 地 · 篝火旁的整备时刻", 34, C.gold, -560, 480, true);
+            Ui.Label(root, "英雄血量 " + run.heroHp + "/" + run.heroMax, 26, C.text, 430, 480, true);
+            _hint = Ui.Label(root, "营地三选一：三项里只能选一项，选完即可出发", 22, C.dim, 0, 386);
+
+            bool locked = !run.CanCampAct();
+
+            Image btnHeal = Ui.Btn(root, "回心火 +" + Rules.CampHeal + " 血", 300, 76, () =>
+            {
+                if (!run.CanCampAct()) return;
+                run.CampHeal();
+                Overlays.Toast(app, "心火重燃，当前 " + run.heroHp + "/" + run.heroMax);
+                app.ShowCamp();
+            }, -560, 300);
+            if (locked) Ui.SetGray(btnHeal.gameObject, true);
+
+            Image btnFuse = Ui.Btn(root, "免费融合一次", 300, 76, () =>
+            {
+                if (!run.CanCampAct()) return;
+                _mode = _mode == "fuse" ? null : "fuse";
+                _picked.Clear();
+                SetHint();
+                RefreshMarks();
+            }, -200, 300);
+            if (locked) Ui.SetGray(btnFuse.gameObject, true);
+
+            Image btnUp = Ui.Btn(root, "升级 1 张牌（攻/血 各 +1，可叠加）", 380, 76, () =>
+            {
+                if (!run.CanCampAct()) return;
+                _mode = _mode == "upgrade" ? null : "upgrade";
+                _picked.Clear();
+                SetHint();
+                RefreshMarks();
+            }, 250, 300);
+            if (locked) Ui.SetGray(btnUp.gameObject, true);
+
+            Ui.Btn(root, "整备完毕，出发 →", 300, 76, () => app.ShowMap(), 620, 180);
+
+            _grid = Ui.Node(root, "grid", 0, -110);
+            BuildGrid();
+        }
+
+        public void Hide()
+        {
+            StopAllCoroutines();
+            gameObject.SetActive(false);
+        }
+
+        private void SetHint()
+        {
+            string t = _mode == "fuse" ? "免费融合：点选两张随从卡，合成一张更强的永久卡（卡组 -1）"
+                : _mode == "upgrade" ? "升级：点选一张随从卡，攻击与生命各 +1"
+                : "营地三选一：三项里只能选一项，选完即可出发";
+            Ui.SetLabel(_hint, t);
+        }
+
+        private void BuildGrid()
+        {
+            Ui.Clear(_grid);
+            _cards.Clear();
+            List<CardInst> deck = _app.Run.deck;
+            for (int i = 0; i < deck.Count; i++)
+            {
+                CardInst c = deck[i];
+                int col = i % 8, row = i / 8;
+                float x = (col - 3.5f) * 190f, y = 80f - row * 240f;
+                RectTransform card = CardView.BuildCard(_grid, CardView.InstToData(c), 0.82f, x, y);
+                int iid = c.iid;
+                Ui.On(card.gameObject, () => OnCardClick(iid));
+                _cards[iid] = card;
+            }
+        }
+
+        private void RefreshMarks()
+        {
+            foreach (KeyValuePair<int, RectTransform> kv in _cards)
+            {
+                RectTransform card = kv.Value;
+                if (card == null) continue;
+                Transform old = card.Find("pickMark");
+                if (old != null)
+                {
+                    old.gameObject.SetActive(false);
+                    old.SetParent(null, false);
+                    Destroy(old.gameObject);
+                }
+                if (_picked.Contains(kv.Key))
+                {
+                    RectTransform m = Ui.Frame(card, 206, 286, new Color32(240, 200, 90, 255), 8f);
+                    m.name = "pickMark";
+                }
+            }
+        }
+
+        private void OnCardClick(int iid)
+        {
+            Run run = _app.Run;
+            CardInst c = run.deck.Find(k => k.iid == iid);
+            if (c == null) return;
+
+            if (_mode == null || !run.CanCampAct())
+            {
+                Overlays.ShowCardDetail(_app, CardView.InstToData(c));
+                return;
+            }
+            if (!c.IsMinion)
+            {
+                Overlays.Toast(_app, "只能对随从卡操作");
+                return;
+            }
+
+            int at = _picked.IndexOf(iid);
+            if (at >= 0)
+            {
+                _picked.RemoveAt(at);
+                RefreshMarks();
+                return;
+            }
+            _picked.Add(iid);
+            RefreshMarks();
+
+            if (_mode == "upgrade" && _picked.Count == 1)
+            {
+                run.CampPickUpgrade();
+                bool ok = run.UpgradeCard(iid);
+                if (ok) Overlays.Toast(_app, "「" + c.name + "」升级成功（累计 +" + c.level + "）");
+                _app.ShowCamp();
+            }
+            else if (_mode == "fuse" && _picked.Count == 2)
+            {
+                CardInst a = run.deck.Find(k => k.iid == _picked[0]);
+                CardInst b = run.deck.Find(k => k.iid == _picked[1]);
+                if (a == null || b == null) { _picked.Clear(); RefreshMarks(); return; }
+                CardInst preview = DB.FuseCards(a, b, 0);   // 仅用于预览
+
+                Overlays.ShowFuseConfirm(_app, new FusePreviewData
+                {
+                    name = preview.name,
+                    atk = preview.atk,
+                    hp = preview.hp,
+                    kws = preview.kws,
+                    artIds = preview.artIds,
+                    costText = "营地融合：免费，产物永久保留",
+                },
+                () =>
+                {
+                    run.CampPickFuse();
+                    CardInst product = run.GlobalFuse(_picked[0], _picked[1]);
+                    if (product != null) Overlays.Toast(_app, "融合成功！获得「" + product.name + "」");
+                    _app.ShowCamp();
+                },
+                () =>
+                {
+                    _picked.Clear();
+                    RefreshMarks();
+                });
+            }
+        }
+    }
+}

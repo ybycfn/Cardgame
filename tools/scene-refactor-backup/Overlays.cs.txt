@@ -1,0 +1,362 @@
+// 通用弹层：三选一奖励 / 卡牌详情 / 融合预览 / 事件 / 宝箱 / 祭坛 / 结算 / toast
+using System.Collections.Generic;
+using CardGame.Core;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace CardGame.UI
+{
+    public static class Overlays
+    {
+        // ---------------- 奖励 ----------------
+
+        public static void ShowRewardOverlay(IApp app, System.Action done)
+        {
+            ShowCardPicks(app, "战利品 · 三选一", Content.NormalRewards(), done, true);
+        }
+
+        public static void ShowEliteRewardOverlay(IApp app, System.Action done)
+        {
+            ShowCardPicks(app, "精英战利品 · 三选一（品质更高）", Content.EliteRewards(), done, true);
+        }
+
+        /// <summary>通用「三选一」卡牌奖励层</summary>
+        private static void ShowCardPicks(IApp app, string title, List<CardDef> picks, System.Action done, bool allowSkip)
+        {
+            RectTransform layer = Ui.Node(app.LayerPopup, "reward");
+            Ui.Blocker(layer, 200);
+            Ui.Panel(layer, 1160, 760);
+            Ui.Label(layer, title, 40, C.gold, 0, 300, true);
+            Ui.Label(layer, "点击一张牌加入卡组", 20, C.dim, 0, 250);
+
+            if (picks.Count == 0)
+            {
+                Ui.Label(layer, "牌库已满或没有可选牌。", 24, C.red, 0, 0);
+            }
+
+            for (int i = 0; i < picks.Count; i++)
+            {
+                CardDef d = picks[i];
+                float x = (i - (picks.Count - 1) / 2f) * 320f;
+                CardData data = CardView.FromDef(d);
+                RectTransform card = CardView.BuildCard(layer, data, 1.15f, x, 20f);
+                Ui.Label(layer, Ui.RarityText(d.rarity), 22, Ui.Rarity(d.rarity), x, -160f);
+                CardDef captured = d;
+                Ui.On(card.gameObject, () =>
+                {
+                    if (app.Run.AddCard(captured.id))
+                    {
+                        Object.Destroy(layer.gameObject);
+                        Toast(app, "获得「" + captured.name + "」");
+                        if (done != null) done();
+                    }
+                    else
+                    {
+                        Toast(app, "卡组已满（上限 " + Rules.DeckMax + " 张）");
+                    }
+                });
+            }
+
+            if (allowSkip)
+            {
+                Ui.BtnSecondary(layer, "跳过奖励", 200, 58, () =>
+                {
+                    Object.Destroy(layer.gameObject);
+                    if (done != null) done();
+                }, 0, -320);
+            }
+        }
+
+        // ---------------- 事件 ----------------
+
+        public static void ShowEventOverlay(IApp app, System.Action done)
+        {
+            EventDef def = Content.PickEvent(app.Run);
+            if (def == null) { if (done != null) done(); return; }
+
+            RectTransform layer = Ui.Node(app.LayerPopup, "event");
+            Ui.Blocker(layer, 220);
+            Ui.Panel(layer, 1180, 860);
+
+            Ui.Label(layer, def.title, 44, C.gold, 0, 350, true);
+            Ui.Pic(layer, def.art, 560, 360, 0, 130);
+            Ui.Label(layer, def.text, 24, C.text, 0, -110);
+
+            float y = -200f;
+            for (int i = 0; i < def.options.Length; i++)
+            {
+                int idx = i;
+                EventOption opt = def.options[i];
+                Ui.Btn(layer, opt.label, 980, 72, () => ShowEventResult(app, def, idx, done), 0, y, 22);
+                y -= 88f;
+            }
+        }
+
+        private static void ShowEventResult(IApp app, EventDef def, int index, System.Action done)
+        {
+            string result = Content.ApplyEvent(app.Run, def, index);
+
+            RectTransform layer = Ui.Node(app.LayerPopup, "eventResult");
+            Ui.Blocker(layer, 235);
+            Ui.Panel(layer, 980, 480);
+            Ui.Label(layer, def.title, 36, C.gold, 0, 160, true);
+            Ui.Label(layer, result, 26, C.text, 0, 20);
+            Ui.Btn(layer, "继续", 200, 66, () =>
+            {
+                Object.Destroy(layer.gameObject);
+                if (done != null) done();
+            }, 0, -150);
+        }
+
+        // ---------------- 宝箱 ----------------
+
+        public static void ShowChestOverlay(IApp app, System.Action done)
+        {
+            CardDef d = Content.OpenChest(app.Run);
+
+            RectTransform layer = Ui.Node(app.LayerPopup, "chest");
+            Ui.Blocker(layer, 230);
+            Ui.Panel(layer, 1000, 860);
+            Ui.Label(layer, "宝 箱", 44, C.gold, 0, 370, true);
+            Ui.Pic(layer, "插画_宝箱_开启", 380, 240, 0, 200);
+
+            if (d != null)
+            {
+                Ui.Label(layer, "你获得了「" + d.name + "」", 28, C.text, 0, 45, true);
+                RectTransform card = CardView.BuildCard(layer, CardView.FromDef(d), 0.85f, 0, -105f);
+                Ui.On(card.gameObject, () => ShowCardDetail(app, CardView.FromDef(d)));
+                Ui.Label(layer, Ui.RarityText(d.rarity), 20, Ui.Rarity(d.rarity), 0, -260f);
+            }
+            else
+            {
+                Ui.Label(layer, "卡组已满（上限 " + Rules.DeckMax + " 张），宝箱里的牌散落一地。", 24, C.red, 0, -120);
+            }
+
+            Ui.Btn(layer, "收下并继续", 240, 66, () =>
+            {
+                Object.Destroy(layer.gameObject);
+                if (done != null) done();
+            }, 0, -370);
+        }
+
+        // ---------------- 祭坛 ----------------
+
+        public static void ShowAltarOverlay(IApp app, System.Action done)
+        {
+            RectTransform layer = Ui.Node(app.LayerPopup, "altar");
+            Ui.Blocker(layer, 235);
+            Ui.Panel(layer, 1560, 940);
+            Ui.Label(layer, "祭 坛 · 融 合 仪 式", 42, C.gold, 0, 410, true);
+            // SSOT 4.8：祭坛是「强制融合」——只要卡组里还有 ≥2 张可融合随从，就必须先融一次才能离开。
+            int fusableCount = 0;
+            foreach (CardInst c0 in app.Run.deck) if (c0.CanBeMaterial) fusableCount++;
+            bool mustFuse = fusableCount >= 2;
+            Ui.Label(layer, mustFuse
+                ? "免费融合一次（必须先完成一次融合才能离开）：点选两张随从卡，数值与词条永久继承（卡组 -1）"
+                : "免费融合一次：点选两张随从卡，数值与词条永久继承（卡组 -1）"
+                , 22, C.dim, 0, 362);
+
+            Run run = app.Run;
+            List<CardInst> deck = run.deck;
+            List<int> picked = new List<int>();
+            Dictionary<int, RectTransform> views = new Dictionary<int, RectTransform>();
+            RectTransform grid = Ui.Node(layer, "grid", 0, -20);
+            Text hint = Ui.Label(layer, "已选 0/2", 24, C.blue, 0, -350);
+
+            System.Action refresh = null;
+            System.Action rebuild = null;
+
+            rebuild = () =>
+            {
+                Ui.Clear(grid);
+                views.Clear();
+                for (int i = 0; i < deck.Count; i++)
+                {
+                    CardInst c = deck[i];
+                    int col = i % 8, row = i / 8;
+                    float x = (col - 3.5f) * 178f, y = 250f - row * 250f;
+                    RectTransform card = CardView.BuildCard(grid, CardView.InstToData(c), 0.78f, x, y);
+                    views[c.iid] = card;
+                    if (!c.IsMinion) Ui.SetGray(card.gameObject, true);
+                    int iid = c.iid;
+                    Ui.On(card.gameObject, () =>
+                    {
+                        CardInst cc = run.deck.Find(k => k.iid == iid);
+                        if (cc == null) return;
+                        if (!cc.IsMinion) { Toast(app, "只能融合随从卡"); return; }
+                        int at = picked.IndexOf(iid);
+                        if (at >= 0) picked.RemoveAt(at);
+                        else if (picked.Count < 2) picked.Add(iid);
+                        refresh();
+                    });
+                }
+                refresh();
+            };
+
+            refresh = () =>
+            {
+                foreach (KeyValuePair<int, RectTransform> kv in views)
+                {
+                    RectTransform card = kv.Value;
+                    if (card == null) continue;
+                    Transform old = card.Find("pickMark");
+                    if (old != null)
+                    {
+                        old.gameObject.SetActive(false);
+                        old.SetParent(null, false);
+                        Object.Destroy(old.gameObject);
+                    }
+                    if (picked.Contains(kv.Key))
+                    {
+                        RectTransform m = Ui.Frame(card, 196, 274, new Color32(240, 200, 90, 255), 8f);
+                        m.name = "pickMark";
+                    }
+                }
+                Ui.SetLabel(hint, "已选 " + picked.Count + "/2");
+            };
+
+            rebuild();
+
+            Ui.Btn(layer, "进行融合", 240, 70, () =>
+            {
+                if (picked.Count < 2) { Toast(app, "请先选择两张随从卡"); return; }
+                CardInst a = run.deck.Find(k => k.iid == picked[0]);
+                CardInst b = run.deck.Find(k => k.iid == picked[1]);
+                if (a == null || b == null) return;
+                CardInst preview = DB.FuseCards(a, b, 0);
+                ShowFuseConfirm(app, new FusePreviewData
+                {
+                    name = preview.name,
+                    atk = preview.atk,
+                    hp = preview.hp,
+                    kws = preview.kws,
+                    artIds = preview.artIds,
+                    costText = "祭坛融合：免费，产物永久保留",
+                },
+                () =>
+                {
+                    CardInst product = Content.AltarFuse(run, picked[0], picked[1]);
+                    if (product != null) Toast(app, "融合成功！获得「" + product.name + "」");
+                    Object.Destroy(layer.gameObject);
+                    if (done != null) done();
+                },
+                null);
+            }, -180, -415f);
+
+            Image leaveBtn = Ui.BtnSecondary(layer, "直接离开", 200, 58, () =>
+            {
+                if (mustFuse && !run.altarDone) { Toast(app, "祭坛要求先完成一次融合"); return; }
+                Object.Destroy(layer.gameObject);
+                if (done != null) done();
+            }, 140, -415f);
+            if (mustFuse) Ui.SetGray(leaveBtn.gameObject, true);
+        }
+
+        // ---------------- 卡牌详情 / 融合预览 ----------------
+
+        public static void ShowCardDetail(IApp app, CardData d)
+        {
+            RectTransform layer = Ui.Node(app.LayerPopup, "detail");
+            Ui.Blocker(layer, 170, () => Object.Destroy(layer.gameObject));
+            Ui.Panel(layer, 900, 640);
+            CardView.BuildCard(layer, d, 1.5f, -240f, 0f);
+            Ui.Label(layer, d.name, 36, C.gold, 160, 240, true);
+
+            if (d.type == CardType.Minion)
+                Ui.Label(layer, "费用 " + d.cost + " · 攻击 " + d.atk + " · 血量 " + d.hp
+                    + (d.level > 0 ? " · 升级 +" + d.level : ""), 26, C.text, 160, 180);
+            else
+                Ui.Label(layer, "费用 " + d.cost + " · " + (d.type == CardType.Field ? "场地牌" : "服务牌"), 26, C.text, 160, 180);
+
+            float y = 110f;
+            Kw[] kws = d.kws ?? new Kw[0];
+            foreach (Kw k in kws)
+            {
+                Ui.Pic(layer, Ui.KwIcon(k), 36, 36, 20, y);
+                Ui.Label(layer, "【" + Kws.Name(k) + "】" + Kws.Desc(k), 20, C.text, 230, y);
+                y -= 52f;
+            }
+            if (!string.IsNullOrEmpty(d.text)) Ui.Label(layer, d.text, 20, C.dim, 160, y - 20f);
+            Ui.Label(layer, "（点击空白处关闭）", 18, C.dim, 160, -260);
+        }
+
+        public static void ShowFuseConfirm(IApp app, FusePreviewData p, System.Action onConfirm, System.Action onCancel)
+        {
+            RectTransform layer = Ui.Node(app.LayerPopup, "fusePreview");
+            Ui.Blocker(layer, 200);
+            Ui.Panel(layer, 760, 560);
+            Ui.Label(layer, "融 合 预 览", 36, C.gold, 0, 220, true);
+
+            CardData data = new CardData
+            {
+                name = p.name,
+                cost = -1,   // <0 = 战场融合产物，不是可打出的卡牌，卡片不显示费用
+                atk = p.atk,
+                hp = p.hp,
+                kws = p.kws,
+                artIds = p.artIds,
+                type = CardType.Minion,
+                rarity = 2,
+                text = string.Empty,
+            };
+            CardView.BuildCard(layer, data, 1.1f, -180f, -10f);
+            Ui.Label(layer, "产物：" + p.name, 28, C.text, 150, 90, true);
+            Ui.Label(layer, "攻击 " + p.atk + " / 血量 " + p.hp, 24, C.text, 150, 40);
+
+            List<string> names = new List<string>();
+            if (p.kws != null) foreach (Kw k in p.kws) names.Add(Kws.Name(k));
+            string kwText = names.Count > 0 ? string.Join("、", names.ToArray()) : "无";
+            Ui.Label(layer, "词条：" + kwText, 22, C.blue, 150, -10);
+            Ui.Label(layer, p.costText, 22, C.red, 150, -60);
+
+            Ui.Btn(layer, "确认融合", 200, 66, () =>
+            {
+                Object.Destroy(layer.gameObject);
+                if (onConfirm != null) onConfirm();
+            }, -130, -210);
+            Ui.BtnSecondary(layer, "取消", 200, 58, () =>
+            {
+                Object.Destroy(layer.gameObject);
+                if (onCancel != null) onCancel();
+            }, 120, -210);
+        }
+
+        // ---------------- 结算 ----------------
+
+        public static void ShowResultOverlay(IApp app, bool win)
+        {
+            // 每次 run 结束解锁 1 个新内容进池（硬编码 3 个 unlock）
+            bool unlocked = Meta.AddUnlock();
+            string unlockName = Meta.NextUnlockName();
+
+            RectTransform layer = Ui.Node(app.LayerPopup, "result");
+            Ui.Blocker(layer, 235);
+            Ui.Pic(layer, win ? ArtIds.ArtWin : ArtIds.ArtLose, 1080, 720, 0, 60);
+            Ui.Label(layer, win ? "旅 途 胜 利" : "英雄倒下了…", 56, win ? C.gold : C.red, 0, -280, true);
+            Ui.Label(layer,
+                win ? "守夜人已被击败，你的战队走完了这段旅途。"
+                    : "失败不是终点——牌池里会留下新的东西。",
+                24, C.text, 0, -336);
+
+            string unlockText;
+            if (unlocked)
+                unlockText = "局外解锁 +1" + (unlockName != null ? "：新内容「" + unlockName + "」将出现在后续奖励中" : "");
+            else if (Meta.Unlocks >= Rules.UnlockTotal)
+                unlockText = "局外解锁已满（" + Meta.Unlocks + "/" + Rules.UnlockTotal + "）";
+            else
+                unlockText = "局外解锁进度 " + Meta.Unlocks + "/" + Rules.UnlockTotal;
+            Ui.Label(layer, unlockText, 24, C.blue, 0, -386);
+
+            Ui.Btn(layer, "再来一局", 220, 70, () => app.NewRun(), 0, -456);
+        }
+
+        public static void Toast(IApp app, string msg, float y = -260)
+        {
+            RectTransform layer = Ui.Node(app.LayerPopup, "toast");
+            float w = Mathf.Max(300f, msg.Length * 26f + 80f);
+            RectTransform bg = Ui.Panel(layer, w, 60, 0, y);
+            Ui.Label(bg, msg, 24, C.gold, 0, 0, true);
+            Object.Destroy(layer.gameObject, 1.2f);
+        }
+    }
+}

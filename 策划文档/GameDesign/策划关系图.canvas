@@ -1,0 +1,20 @@
+{
+	"nodes":[
+		{"id":"0000000000000001","type":"file","file":"00 核心设计/核心体验.md","x":0,"y":0,"width":320,"height":200},
+		{"id":"0000000000000002","type":"file","file":"02 战斗系统/战斗基本规则.md","x":-400,"y":300,"width":320,"height":200},
+		{"id":"0000000000000003","type":"file","file":"02 战斗系统/卡牌与随从.md","x":0,"y":300,"width":320,"height":200},
+		{"id":"0000000000000004","type":"file","file":"03 叙事系统/主线故事.md","x":400,"y":300,"width":320,"height":200},
+		{"id":"0000000000000005","type":"file","file":"05 视觉与技术/战斗手感.md","x":-400,"y":600,"width":320,"height":200},
+		{"id":"0000000000000006","type":"file","file":"06 原型与测试/纸面原型.md","x":0,"y":600,"width":320,"height":200},
+		{"id":"0000000000000007","type":"file","file":"04 主世界探索/地图结构.md","x":400,"y":600,"width":320,"height":200}
+	],
+	"edges":[
+		{"id":"0000000000000064","fromNode":"0000000000000001","fromSide":"bottom","toNode":"0000000000000002","toSide":"top"},
+		{"id":"0000000000000065","fromNode":"0000000000000001","fromSide":"bottom","toNode":"0000000000000003","toSide":"top"},
+		{"id":"0000000000000066","fromNode":"0000000000000001","fromSide":"bottom","toNode":"0000000000000004","toSide":"top"},
+		{"id":"0000000000000067","fromNode":"0000000000000002","fromSide":"bottom","toNode":"0000000000000005","toSide":"top"},
+		{"id":"0000000000000068","fromNode":"0000000000000002","fromSide":"bottom","toNode":"0000000000000006","toSide":"top"},
+		{"id":"0000000000000069","fromNode":"0000000000000003","fromSide":"bottom","toNode":"0000000000000006","toSide":"top"},
+		{"id":"000000000000006a","fromNode":"0000000000000004","fromSide":"bottom","toNode":"0000000000000007","toSide":"top"}
+	]
+}
