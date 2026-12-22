@@ -138,10 +138,14 @@ MonoBehaviour:
   BasePos: {x: 0, y: 0}
   BaseAngle: 0
   BaseScale: 0.74
-  Lift: 80
+  Lift: 10
   HoverScale: 0.85
   HoverAngle: 0
   Pinned: 0
+  InteractionEnabled: 1
+  TargetPosition: {x: 0, y: 0}
+  PreparedOffset: {x: 0, y: 18}
+  PreparedScale: 1.08
 --- !u!1001 &1269553164616658441
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -247,6 +247,7 @@ namespace CardGame.EditorTools
             Set(screen, "_normalBackground", Ui.Spr(ArtIds.BgBattle));
             Set(screen, "_bossBackground", Ui.Spr(ArtIds.BgBattleBoss));
             Set(screen, "_stageShader", AssetDatabase.LoadAssetAtPath<Shader>("Assets/Shaders/Battle25DStage.shader"));
+            Set(screen, "_fusionLightShader", AssetDatabase.LoadAssetAtPath<Shader>("Assets/Shaders/FusionLight.shader"));
             var shade = UiAuthoring.Box(root, 1920, 1080, new Color(0, 0, 0, 70f / 255)); shade.name = "CancelSelectionSurface";
             Ui.On(shade.gameObject, null);
             Set(screen, "_cancelSurface", shade);

@@ -38,7 +38,7 @@ namespace CardGame.EditorTools
             }
             Set(screen, "_feedback", audio);
             SerializedObject settings = new SerializedObject(screen);
-            settings.FindProperty("HandBaseY").floatValue = -390f;
+            settings.FindProperty("HandBaseY").floatValue = -411f;
             settings.ApplyModifiedPropertiesWithoutUndo();
 
             Text selectionHint = root.transform.Find("SelectionHint").GetComponent<Text>();

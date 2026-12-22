@@ -85,7 +85,7 @@ namespace CardGame.UI
                 Ui.On(view.Cards[0].gameObject, () => ShowCardDetail(app, data));
                 view.Hint.color = Ui.Rarity(definition.rarity);
             }
-            view.Body.text = "卡组已满（上限 " + Rules.DeckMax + " 张），宝箱里的牌散落一地。";
+            else view.Body.text = "卡组已满（上限 " + Rules.DeckMax + " 张），宝箱里的牌散落一地。";
             view.BindAction(0, () => { view.Close(); done?.Invoke(); });
             view.Open();
         }
@@ -105,8 +105,8 @@ namespace CardGame.UI
             for (int i = 0; i < app.Run.deck.Count; i++)
             {
                 CardInst card = app.Run.deck[i];
-                RectTransform rect = CardView.BuildCard(view.CardPrefab, view.Content, CardView.InstToData(card), .78f,
-                    (i % 8 - 3.5f) * 178, 250 - i / 8 * 250);
+                RectTransform rect = CardView.BuildCard(view.CardPrefab, view.Content, CardView.InstToData(card), .74f,
+                    (i % 8 - 3.5f) * 178, 247 - i / 8 * 219);
                 CardPresenter presenter = rect.GetComponent<CardPresenter>();
                 views[card.iid] = presenter;
                 if (!card.CanBeMaterial) Ui.SetGray(rect.gameObject, true);
@@ -150,7 +150,7 @@ namespace CardGame.UI
             view.Cards[0].Bind(data);
             view.Title.text = data.name;
             view.Body.text = data.type == CardType.Minion
-                ? "费用 " + data.cost + " · 攻击 " + data.atk + " · 血量 " + data.hp + (data.level > 0 ? " · 升级 +" + data.level : "")
+                ? (data.cost < 0 ? "" : "费用 " + data.cost + " · ") + "攻击 " + data.atk + " · 血量 " + data.hp + (data.level > 0 ? " · 升级 +" + data.level : "")
                 : "费用 " + data.cost + " · " + (data.type == CardType.Field ? "场地牌" : "服务牌");
             List<string> lines = new List<string>();
             foreach (Kw kw in data.kws ?? new Kw[0]) lines.Add("【" + Kws.Name(kw) + "】" + Kws.Desc(kw));
@@ -206,8 +206,8 @@ namespace CardGame.UI
             for (int i = 0; i < app.Run.deck.Count; i++)
             {
                 CardData data = CardView.InstToData(app.Run.deck[i]);
-                RectTransform card = CardView.BuildCard(view.CardPrefab, view.Content, data, .8f,
-                    (i % 8 - 3.5f) * 172, 190 - i / 8 * 250);
+                RectTransform card = CardView.BuildCard(view.CardPrefab, view.Content, data, .78f,
+                    (i % 8 - 3.5f) * 172, 234 - i / 8 * 231);
                 Ui.On(card.gameObject, () => ShowCardDetail(app, data));
             }
             view.BindAction(0, view.Close);

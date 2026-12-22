@@ -15,8 +15,8 @@ namespace CardGame.EditorTools
 {
     internal static class MidtermDemoEditor
     {
-        private const string Demo = "Assets/Scenes/MidtermDemo_FengDengDu.unity";
-        private const string Wooden = "Assets/Scenes/FengDengDu_LampTerrace_WoodenCardsTest.unity";
+        private const string Demo = "Assets/Scenes/Legacy/MidtermDemo_FengDengDu.unity";
+        private const string Wooden = "Assets/Scenes/Legacy/FengDengDu_LampTerrace_WoodenCardsTest.unity";
         private const string Chapter = "Assets/Scenes/ChapterTwoExploration.unity";
 
         [MenuItem("CardGame/中期演示/打开封灯渡演示")]

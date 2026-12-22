@@ -139,6 +139,36 @@ namespace CardGame.UI
             image.material = !string.IsNullOrEmpty(artId) && IsKeyed(artId) ? Keyed : null;
         }
 
+        public static void SetKeyword(Image badge, Kw kw)
+        {
+            // 使用短中文词条，复用标签以支持护盾消耗和融合后的刷新。
+            Text label = badge.GetComponentInChildren<Text>(true);
+            if (!label)
+            {
+                SetSprite(badge, "UI_随从文字底");
+                label = new GameObject("Keyword", typeof(RectTransform), typeof(Text)).GetComponent<Text>();
+                label.gameObject.layer = badge.gameObject.layer;
+                label.transform.SetParent(badge.transform, false);
+                label.rectTransform.sizeDelta = badge.rectTransform.sizeDelta;
+                label.font = Font;
+                label.fontSize = Mathf.RoundToInt(badge.rectTransform.sizeDelta.y * .75f);
+                label.alignment = TextAnchor.MiddleCenter;
+                label.raycastTarget = false;
+            }
+            label.text = kw == Kw.Fork ? "分叉" : Kws.Name(kw);
+        }
+
+        public static Image Decoration(Transform parent, string id, float x, float y, float width, float height)
+        {
+            var image = new GameObject(id, typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+            image.transform.SetParent(parent, false);
+            image.rectTransform.anchoredPosition = new Vector2(x, y);
+            image.rectTransform.sizeDelta = new Vector2(width, height);
+            image.raycastTarget = false;
+            SetSprite(image, id);
+            return image;
+        }
+
         public static void SetAlpha(Graphic g, float a)
         {
             if (g == null) return;

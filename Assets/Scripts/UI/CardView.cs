@@ -98,6 +98,14 @@ namespace CardGame.UI
             return rect;
         }
 
+        public static string KeywordSummary(Kw[] kws)
+        {
+            if (kws == null || kws.Length == 0) return "";
+            string first = Kws.Name(kws[0]);
+            if (kws.Length == 1) return first;
+            return kws.Length == 2 ? first + " " + Kws.Name(kws[1]) : first + " +" + (kws.Length - 1);
+        }
+
         public static string KwLines(Kw[] kws)
         {
             if (kws == null || kws.Length == 0) return "（无词条）";

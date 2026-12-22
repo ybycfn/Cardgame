@@ -20,26 +20,20 @@ namespace CardGame.UI
             outline.effectColor = new Color32(12, 11, 24, 235);
             outline.effectDistance = new Vector2(2, -2);
 
-            // 用与节点同字体的标牌替代原型的占位图。
-            var marker = CurrentMarker.GetComponent<Image>();
-            marker.sprite = null;
-            marker.material = null;
-            marker.color = new Color32(27, 24, 45, 245);
-            marker.rectTransform.sizeDelta = new Vector2(84, 36);
-            Text tag = Instantiate(_label, marker.transform, false);
-            tag.rectTransform.anchoredPosition = Vector2.zero;
-            tag.text = "当前";
-            tag.color = C.gold;
         }
 
         public void Bind(Run run, bool available, System.Action<string> enter)
         {
             _enter = enter;
+            MapNode node = run.NodeBy(NodeId);
+            Ui.SetSprite(Icon, ArtIds.NodeIcon(node.kind));
+            _label.gameObject.SetActive(available || run.currentNode == NodeId);
+            _label.text = node.kind == NodeKind.Event ? ChapterEvents.Label(ChapterEvents.StoryOf(node)) : node.label;
             _label.color = available ? C.gold : C.text;
             Button.interactable = available;
             AvailableGlow.SetActive(available);
             CurrentMarker.SetActive(run.currentNode == NodeId);
-            Ui.SetGray(Icon.gameObject, !available && !run.cleared.Contains(NodeId));
+            Icon.color = run.cleared.Contains(NodeId) && run.currentNode != NodeId ? new Color(1, 1, 1, .55f) : Color.white;
         }
 
         public void EnterNode()

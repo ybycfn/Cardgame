@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>封灯渡 · 卡牌融合分镜</title>
+<style>
+*{box-sizing:border-box}
+body{background:#0a1119;color:#d8e1e9;font:15px/1.65 "Microsoft YaHei",sans-serif;margin:0}
+main{max-width:1300px;margin:auto;padding:4vh 4vw}
+h1,h2,p{margin:0}h1{font:600 34px/1.5 "Songti SC",SimSun,serif;letter-spacing:3px;color:#ffe6ba}
+h2{font-size:17px;font-weight:500}small,output{color:#e4bd80;font:14px/1.6 Consolas,monospace}
+p{color:#a7b7c7;font-size:14px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid #314051;padding-bottom:16px}article{display:grid;grid-template-columns:1.86fr 1fr;gap:30px;margin:24px 0}
+canvas,video{display:block;width:100%;margin:12px 0 16px;border-radius:6px;background:#060a0e}
+video{aspect-ratio:1265/672}
+button,select{font:inherit;color:#cbd9e5;background:#152331;border:1px solid #334559;border-radius:5px;cursor:pointer;padding:6px 12px}
+button:hover,select:hover,button[aria-pressed=true]{border-color:#e3bb80;color:#ffdb9c}
+#play{background:#ebc588;color:#1c1a18;min-width:76px}input{accent-color:#edc483;min-width:40px;flex:1}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:17px 0 10px}
+nav button{text-align:left;font-size:14px}nav small{display:block;font-size:12px}
+aside button{font-size:13px;padding:6px 8px;margin:0 4px 8px 0}
+aside p{margin:8px 0 14px}a{color:#a7dae9;text-underline-offset:4px}footer{border-top:1px solid #314051;padding-top:18px}
+footer p{margin:8px 0}strong{font-weight:500;color:#f2d2a1}
+@media(max-width:850px){article{grid-template-columns:1fr}header{display:block}nav button{padding:5px}nav small{font-size:10px}h1{font-size:26px}}
+</style>
+<main>
+<header><h1>封灯渡 · 卡牌融合</h1><p>战斗演出分镜　/　项目原画 · 浏览器模拟</p></header>
+<article>
+<section>
+<div class="row"><h2>松鼠斥候 → 石甲龟</h2><output id="clock"></output></div>
+<canvas width="1600" height="840" aria-label="松鼠斥候化成青金色光带，注入石甲龟右下角，龟鼠在主体格显形"></canvas>
+<div class="row"><button id="play">播放</button><input id="seek" type="range" min="0" max="1240" step="1" aria-label="演出进度">
+<select id="speed" aria-label="速度"><option value="1">原速</option><option value=".5">半速</option><option value=".25">¼ 速</option></select></div>
+<nav>
+<button data-t="140"><small>0 — 0.18 s</small>聚焦</button>
+<button data-t="510"><small>0.18 — 0.68 s</small>吸收</button>
+<button data-t="740"><small>0.68 — 0.82 s</small>合印</button>
+<button data-t="1030"><small>0.82 — 1.24 s</small>落定</button>
+</nav>
+<p id="caption"></p>
+</section>
+<aside>
+<div class="row"><h2>原视频对照</h2><small>30 FPS</small></div>
+<video controls playsinline preload="auto" src="参考视频/5a3bf2383a70c2a32ce7a332b3ebe7b1.mp4#t=1.4"></video>
+<div><button data-v="1.4">1.4 s 旧卡</button><button data-v="2">2.0 s 闪光</button><button data-v="2.4">2.4 s 新卡</button><button data-v="4.6">4.6 s 落场</button></div>
+<p>原片让玩家看清同一张卡从 3/2 变为 5/4。这里借用闪光换面和落场扩环，把中间的角色演出换成两只随从之间的能量传递。</p>
+<p>示意沿用旧灯台截图中的残血数值，改为左右相邻，方便观察光带。素材攻 1 血 2，主体攻 1 血 1，融合后攻 2 血 3。</p>
+<a href="../策划文档/GameDesign/06 原型与测试/截图/中期演示/06_融合演出.png">查看现有演出截图</a>　<a href="../策划文档/GameDesign/06 原型与测试/截图/中期演示/07_融合产物.png">查看现有产物</a>
+</aside>
+</article>
+<footer>
+<h2>Unity 接入建议</h2>
+<p><strong>战斗内</strong>　保留 WorldFusion 的事件顺序。把 AnimateFusion 调为 0.74 秒，素材状态条随溶解淡出。在局部闪光峰值替换棋子，RevealFusion 用 0.50 秒完成显形和回落。跨格时按两张牌的实际位置算弧线。</p>
+<p><strong>营地和祭坛</strong>　确认且融合成功后，用 CardView 展开产物，留出读词条的时间。预览取消时不播成功演出。</p>
+<p><strong>备选素材</strong>　先用现有光带、符阵和溶解。需要额外火星时试用 <a href="https://assetstore.unity.com/packages/vfx/particles/cartoon-fx-remaster-free-109565">Cartoon FX Remaster Free</a>，需要更复杂的阵纹时参考 <a href="https://assetstore.unity.com/packages/vfx/particles/free-game-vfx-magic-circle-urp-344984?locale=zh-CN">Magic Circle (URP)</a>。分镜未使用这两个资源包。</p>
+</footer>
+</main>
+<script>
+const $=s=>document.querySelector(s), c=$('canvas').getContext('2d'), seek=$('#seek'), play=$('#play');
+const sprites=['松鼠斥候','石甲龟'].map(name=>{
+  const img=new Image();img.src='../Assets/Resources/Art/随从_'+name+'.png';return img;
+});
+const gold='#ffc268', ice='#72e6ff', tau=2*Math.PI;
+const clamp=x=>Math.min(1,Math.max(0,x));
+function ease(t,a,b){const u=clamp((t-a)/(b-a));return u*u*(3-2*u)}
+function glow(x,y,r,color,alpha){
+  if(alpha<=0)return;
+  c.save();c.globalCompositeOperation='lighter';c.globalAlpha*=clamp(alpha);
+  const g=c.createRadialGradient(x,y,0,x,y,r);
+  g.addColorStop(0,'#fffce5');g.addColorStop(.16,color);g.addColorStop(1,color+'00');
+  c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);c.restore();
+}
+function seal(x,r,color,a,angle){
+  c.save();c.translate(x,301);c.scale(1,.33);c.rotate(angle);c.globalAlpha=clamp(a);
+  c.strokeStyle=color;c.shadowBlur=14;c.shadowColor=color;
+  for(let i=0;i<3;i++){
+    c.lineWidth=i===0?3:1.6;c.setLineDash(i===2?[3,10]:[]);
+    c.beginPath();c.arc(0,0,r-i*7,0,tau);c.stroke();
+  }
+  c.setLineDash([]);
+  for(let i=0;i<12;i++){
+    c.rotate(tau/12);c.beginPath();c.moveTo(r-8,0);c.lineTo(r+2,6);
+    c.lineTo(r+(i%3?9:21),0);c.lineTo(r+2,-6);c.closePath();c.stroke();
+  }
+  c.restore();
+}
+function frame(x,y,w,h,cut,fill,line){
+  c.beginPath();c.moveTo(x+cut,y);c.lineTo(x+w-cut,y);c.lineTo(x+w,y+cut);c.lineTo(x+w,y+h-cut);
+  c.lineTo(x+w-cut,y+h);c.lineTo(x+cut,y+h);c.lineTo(x,y+h-cut);c.lineTo(x,y+cut);
+  c.closePath();c.fillStyle=fill;c.fill();c.strokeStyle=line;c.lineWidth=2;c.stroke();
+}
+function card(id,x,y,s,d,fused,lit){
+  if(d>=1)return;
+  c.save();c.translate(x,y);c.scale(s,s);
+  const color=id?gold:ice;
+  if(d>0){
+    const edge=-104+208*d;
+    c.beginPath();c.moveTo(-88,110);
+    for(let i=-88;i<=88;i+=2)c.lineTo(i,edge+3*Math.sin(i*3)+6*Math.cos(i*.4));
+    c.lineTo(88,110);c.closePath();c.clip();
+  }
+  c.shadowColor=color;c.shadowBlur=lit*32;
+  frame(-85,-100,170,200,13,'#453728',lit>.4||fused?color:'#99826a');
+  c.shadowBlur=0;frame(-79,-94,158,188,10,'#11151c','#ac8c5c');
+  if(sprites[id].naturalWidth)c.drawImage(sprites[id],-74,-89,148,148);
+  if(fused){
+    frame(26,10,51,51,4,'#261c14',gold);
+    if(sprites[0].naturalWidth)c.drawImage(sprites[0],29,13,45,45);
+  }
+  c.textAlign='center';c.font='bold 18px Microsoft YaHei';c.fillStyle='#fff0cc';
+  c.fillText(fused?'龟鼠':id?'石甲龟':'松鼠斥候',0,82);
+  c.globalAlpha=1-ease(d,.05,.54);
+  c.font='bold 19px Microsoft YaHei';c.fillStyle='#e0ecf3';c.fillText(fused?'攻 2':'攻 1',-36,127);
+  c.fillStyle='#ff9581';c.fillText(fused?'血 3':id?'血 1':'血 2',36,127);
+  c.restore();
+}
+function stream(t,d,alpha){
+  if(alpha<=0)return;
+  const head=ease(t,.18,.74),tail=ease(t,.59,.76);
+  const point=(p,j)=>[222+408*p,86+208*d*(1-p)**3+119*p+
+    Math.sin(p*Math.PI)*(-66+24*Math.sin(p*8-t*15+j*2))];
+  c.save();c.globalCompositeOperation='lighter';c.globalAlpha=alpha;
+  for(let j=0;j<3;j++){
+    const g=c.createLinearGradient(220,0,630,0);g.addColorStop(0,ice);g.addColorStop(1,gold);
+    c.strokeStyle=g;c.shadowBlur=17;c.shadowColor=j?gold:ice;c.lineWidth=j?1.7:4;
+    c.beginPath();
+    for(let i=0;i<=65;i++)c.lineTo(...point(tail+(head-tail)*i/65,j));
+    c.stroke();
+  }
+  c.restore();
+  for(let i=0;i<70;i++){
+    const p=tail+(head-tail)*((i*.618+t*2)%1), [x,y]=point(p,i%3);
+    glow(x+Math.cos(i)*12,y+15*Math.sin(i*36+t*16),3+i%6,p<.45?ice:gold,alpha);
+  }
+  glow(...point(head,0),44,gold,alpha);
+  if(d>0&&d<1)for(let i=0;i<45;i++)glow(147+i*3.4,86+208*d+Math.sin(i*2)*7,6+i%6,ice,alpha*.75);
+}
+const captions=['两张牌同时亮边。青光标出素材，暖金标出保留的主体。','素材自上而下溶解，攻血先淡出。三束光穿过两格之间的空隙。','最后一束光点亮右下角的小像。局部闪光遮住换牌瞬间。','新牌轻落，脚下金环向外扩散。火星绕开攻血栏，留下可读的结果。'];
+function paint(ms){
+  const t=ms/1000,charge=ease(t,0,.18),focus=charge*(1-ease(t,.95,1.24));
+  const d=ease(t,.18,.68),flash=ease(t,.67,.74)*(1-ease(t,.74,.82)),land=ease(t,.83,1.01);
+  const lift=charge*9+22*ease(t,.55,.81)-31*land;
+  c.setTransform(2,0,0,2,0,0);
+  const bg=c.createRadialGradient(400,185,10,400,185,480);
+  bg.addColorStop(0,'#314860');bg.addColorStop(1,'#0b151f');c.fillStyle=bg;c.fillRect(0,0,800,420);
+  for(const x of [220,580]){
+    frame(x-177,34,354,351,16,'#1c31445e','#48627877');
+    c.save();if(x===220)c.globalAlpha=1-d;
+    c.fillStyle='#09131c';c.beginPath();c.ellipse(x,302,102,21,0,0,tau);c.fill();c.restore();
+  }
+  c.fillStyle='rgba(4,10,18,'+.5*focus+')';c.fillRect(0,0,800,420);
+  seal(220,90+36*charge,ice,charge*(1-d),-t*3);
+  seal(580,92+39*charge+26*land,gold,focus,t*2);
+  const wave=ease(t,.97,1.24);
+  if(wave>0)seal(580,79+141*wave,'#fff3c1',1-wave,-t);
+  glow(580,192,205,gold,.21*focus+.75*flash);
+  card(0,220,195-charge*9,1,d,false,charge);
+  card(1,580,195-lift,1+lift*.004,0,t>=.74,focus);
+  stream(t,d,ease(t,.16,.25)*(1-ease(t,.74,.81)));
+  if(flash>0){
+    glow(580,166,152,gold,flash);glow(630,206,86,gold,flash);
+    c.save();c.translate(580,166);c.scale(1,.065);glow(0,0,255,gold,flash);c.restore();
+  }
+  if(t>.74)for(let i=0;i<88;i++){
+    const p=clamp((t-.74-i%9*.012)/.39),angle=i*2.4,r=40+(105+i%32*2)*(1-(1-p)**3);
+    glow(580+Math.cos(angle)*r,171+Math.sin(angle)*r*.68-p*33,2+i%6,gold,Math.sin(p*Math.PI));
+  }
+  const index=t<.18?0:t<.68?1:t<.82?2:3;
+  document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
+  $('#caption').textContent=captions[index];$('#clock').textContent=t.toFixed(2)+' / 1.24 s';seek.value=ms;
+}
+let running=false,ms=510,last=0,request,initial=true;
+function pause(){running=false;cancelAnimationFrame(request);play.textContent=ms>=1240?'重播':'播放'}
+function jump(n){initial=false;ms=n;pause();paint(ms)}
+function tick(now){
+  ms=Math.min(1240,ms+(now-last)*Number($('#speed').value));last=now;paint(ms);
+  if(ms<1240)request=requestAnimationFrame(tick);else pause();
+}
+play.onclick=()=>{
+  if(running){pause();return}
+  if(initial||ms>=1240)ms=0;
+  initial=false;
+  running=true;play.textContent='暂停';last=performance.now();request=requestAnimationFrame(tick);
+};
+seek.oninput=()=>jump(+seek.value);
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>jump(+b.dataset.t));
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{
+  const v=$('video');v.pause();v.currentTime=+b.dataset.v;
+});
+Promise.all(sprites.map(i=>i.decode())).then(()=>paint(ms)).catch(()=>$('#caption').textContent='未找到卡面，请从工程的参考文档目录打开。');
+paint(ms);
+</script>
+</html>

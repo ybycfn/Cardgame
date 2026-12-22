@@ -24,7 +24,20 @@ namespace CardGame.EditorTools
             importer.filterMode = FilterMode.Bilinear;
             importer.npotScale = TextureImporterNPOTScale.None;
             importer.maxTextureSize = 2048;
-            importer.textureCompression = TextureImporterCompression.CompressedHQ;
+            string id = System.IO.Path.GetFileNameWithoutExtension(assetPath);
+            bool ui = id.StartsWith("UI_") || id.StartsWith("图标_节点_") || id.StartsWith("图标_属性_")
+                || id.StartsWith("卡框_") || id.StartsWith("卡背_") || id == CardGame.Core.ArtIds.BtnSecondary
+                || id == CardGame.Core.ArtIds.MapMarkerHere || id == CardGame.Core.ArtIds.PortraitFrame;
+            importer.textureCompression = ui ? TextureImporterCompression.Uncompressed : TextureImporterCompression.CompressedHQ;
+            switch (id)
+            {
+                case CardGame.Core.ArtIds.BtnCommon:
+                case CardGame.Core.ArtIds.BtnSecondary:
+                case CardGame.Core.ArtIds.PanelBody:
+                case "UI_弹窗顶部":
+                    importer.spriteBorder = new Vector4(14, 12, 14, 12);
+                    break;
+            }
         }
     }
 }

@@ -15,7 +15,7 @@ namespace CardGame.UI
 
         public bool InteractionEnabled = true;
         public Vector2 TargetPosition;
-        public Vector2 PreparedOffset = new Vector2(0f, 135f);
+        public Vector2 PreparedOffset = new Vector2(0f, 18f);
         public float PreparedScale = 1.08f;
 
         private bool _hovered;

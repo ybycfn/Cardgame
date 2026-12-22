@@ -4,6 +4,7 @@ Shader "CardGame/Battle25DStage"
     {
         _MainTex ("Texture", 2D) = "white" {}
         _Tint ("Tint", Color) = (1,1,1,1)
+        _Slot ("Deployment slot", Float) = 0
         _Stone ("Stone shading", Range(0,1)) = 0
         _Dissolve ("Dissolve", Range(0,1)) = 0
         _Pulse ("Edge and hit light", Range(0,1)) = 0
@@ -35,7 +36,7 @@ Shader "CardGame/Battle25DStage"
             CBUFFER_START(UnityPerMaterial)
                 float4 _MainTex_ST;
                 half4 _Tint;
-                half _Stone;
+                half _Stone, _Slot;
                 half _Dissolve;
                 half _Pulse;
                 half4 _EdgeColor;
@@ -114,6 +115,21 @@ Shader "CardGame/Battle25DStage"
 
             half4 Frag(Varyings input) : SV_Target
             {
+                if (_Slot > .5)
+                {
+                    // Cut corners, hairline inset and a stronger rim for legal targets.
+                    float2 p = abs(input.uv * 2 - 1);
+                    float d = min(1 - max(p.x, p.y), (1.88 - p.x - p.y) * .707);
+                    float aa = max(.001, fwidth(d));
+                    float edge = 1 - smoothstep(.007 + .022 * _Pulse, .007 + .022 * _Pulse + aa, d);
+                    float corner = smoothstep(.64, .91, min(p.x, p.y));
+                    float inlay = 1 - smoothstep(.003, .003 + aa, abs(d - .052));
+                    float light = saturate(edge + inlay * (.20 + .8 * corner) + corner * .17);
+                    float halo = exp(-d * 10) * (.12 + .68 * _Pulse);
+                    half3 ink = half3(.009, .015, .043) + _Tint.rgb * (.024 + halo);
+                    half3 rgb = lerp(ink, _Tint.rgb * (1 + _Pulse * .6), light);
+                    return half4(rgb, smoothstep(0, aa, d) * saturate(.56 + light * .4 + _Pulse * .23));
+                }
                 half4 color = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv) * _Tint;
                 if (_Stone > 0)
                 {

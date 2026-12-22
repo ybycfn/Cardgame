@@ -5,10 +5,13 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
+  - enabled: 0
+    path: Assets/Scenes/ChapterShowcase.unity
+    guid: 9b7bdf382d1c081418dd9073ca732f99
   - enabled: 1
     path: Assets/Scenes/CardGame.unity
     guid: 48c53ed1419969a429e78466ffb4ded8
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/ChapterTwoExploration.unity
     guid: 2e32f5f2933289e47ba2452f8a512103
   m_configObjects:

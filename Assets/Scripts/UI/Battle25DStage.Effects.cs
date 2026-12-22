@@ -396,7 +396,7 @@ namespace CardGame.UI
 
         internal IEnumerator ImpactSlash(Vector3 point)
         {
-            Vector3 center = point + Vector3.up * .83f - _camera.transform.forward * .38f;
+            Vector3 center = LargeCards ? point : point + Vector3.up * .83f - _camera.transform.forward * .38f;
             Vector3 across = (_camera.transform.right * .76f + _camera.transform.up * .40f).normalized;
             LineRenderer slash = Ribbon(_effects, "Impact slash", _hitRibbon, .26f);
             slash.positionCount = 2;
@@ -405,7 +405,7 @@ namespace CardGame.UI
             for (float elapsed = 0; elapsed < duration; elapsed += Time.deltaTime)
             {
                 float t = elapsed / duration;
-                float length = Mathf.Lerp(.38f, .93f, t);
+                float length = Mathf.Lerp(.38f, .93f, t) * PortraitScale;
                 slash.SetPosition(0, center - across * length);
                 slash.SetPosition(1, center + across * length);
                 SetOpacity(slash, (1f - t) * .91f);

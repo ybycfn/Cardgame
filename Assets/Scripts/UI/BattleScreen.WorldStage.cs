@@ -12,6 +12,7 @@ namespace CardGame.UI
     public partial class BattleScreen
     {
         [SerializeField] private Shader _stageShader;
+        [SerializeField] private Shader _fusionLightShader;
         [SerializeField] private Battle25DLayout _stageLayout;
 
         internal Battle25DLayout StageLayout
@@ -21,6 +22,8 @@ namespace CardGame.UI
         }
 
         private Battle25DStage _worldStage;
+        private FusionEffect _fusionEffect;
+        private float _fusionZoom;
         private Camera _worldCamera;
         private CameraPose _savedCamera;
         private Transform _legacyBoard;
@@ -77,6 +80,8 @@ namespace CardGame.UI
             _worldStage.Open(_worldCamera, _stageShader, backdrop ? backdrop.texture : null,
                 .68f, _enc.bossBg, _stageLayout);
             if (chapterPanorama && _stageLayout) _stageLayout.UsePanorama(chapterPanorama.texture);
+            if (_fusionLightShader && _fusionLightShader.isSupported)
+                _fusionEffect = new FusionEffect(_worldStage, _fusionLightShader);
 
             _legacyBoard = _cells[0].transform.parent;
             _legacyBoard.gameObject.SetActive(false);
@@ -85,7 +90,7 @@ namespace CardGame.UI
             _cancelSurface.color = new Color(0, 0, 0, .001f);
             _hintPosition = _hintLabel.rectTransform.anchoredPosition;
             if (!_stageLayout || _stageLayout.Panorama)
-                _hintLabel.rectTransform.anchoredPosition = new Vector2(0, -222);
+                _hintLabel.rectTransform.anchoredPosition = new Vector2(0, _worldStage.Paired ? -286 : -236);
             _hintSurface = transform.Find("SelectionHintSurface") as RectTransform;
             if (_hintSurface)
             {
@@ -95,12 +100,16 @@ namespace CardGame.UI
             }
             Canvas.ForceUpdateCanvases();
             FrameWorldStage();
+            if (_worldStage.LargeCards) BuildLaneGuides();
         }
 
         private void CloseWorldStage()
         {
             if (!_worldStage) return;
 
+            _fusionEffect?.Reset();
+            _fusionEffect = null;
+            _fusionZoom = 0;
             _worldStage.Close();
             _worldStage = null;
             if (_background) _background.enabled = true;
@@ -128,7 +137,11 @@ namespace CardGame.UI
             if (!_canvas) _canvas = _unitLayer.GetComponentInParent<Canvas>();
             // Match the height of the 16:9 HUD area if the window is narrow.
             float fit = Mathf.Max(1, _worldCamera.pixelHeight / (1080f * _canvas.scaleFactor));
-            _worldStage.Frame(_stageLayout && !_stageLayout.Panorama ? 1f : fit * 1.08f);
+            float drawerScale = _worldStage.Grid ? Mathf.Lerp(1f, 1.43f, _drawerProgress) : 1f;
+            if (_worldStage.Grid && _fusionZoom <= .001f)
+                _worldCamera.transform.position = _stageLayout.CameraPose.position - _worldCamera.transform.up * (2.17f * _drawerProgress * fit);
+            _worldStage.Frame((_stageLayout && !_stageLayout.Panorama ? 1f : fit * 1.08f) * drawerScale);
+            _worldCamera.orthographicSize *= 1 - _fusionZoom;
         }
 
         private void LateUpdate()
@@ -136,12 +149,91 @@ namespace CardGame.UI
             if (!_worldStage) return;
 
             FrameWorldStage();
+            if (_worldStage.Grid && _hintSurface)
+            {
+                float y = Mathf.Lerp(-510f, -194f, _drawerProgress);
+                _hintLabel.rectTransform.anchoredPosition = _hintSurface.anchoredPosition = new Vector2(0, y);
+            }
+            if (_worldStage.LargeCards) RefreshLaneGuides();
             if (_display != null && (_battle.HoldingLamp || _battle.Lockkeeper))
                 RefreshLampMarkers();
             foreach (var entry in _unitViews)
             {
                 if (entry.Value && _worldStage.TryPiece(entry.Key, out Piece piece))
-                    entry.Value.anchoredPosition = ProjectWorld(StatPoint(piece.Cell, _worldCamera));
+                {
+                    // 数值随卡面一起突进、缩放和融合，避免停留在原格。
+                    Transform face = piece.Portrait;
+                    entry.Value.anchoredPosition = ProjectWorld(face.position);
+                    float width = Vector2.Distance(entry.Value.anchoredPosition,
+                        ProjectWorld(face.TransformPoint(CardWidth, 0, 0)));
+                    entry.Value.localScale = Vector3.one * (width / 104f);
+                }
+            }
+        }
+
+        private readonly Text[,,] _slotLabels = new Text[2, 3, 2];
+        private readonly RectTransform[] _laneTitles = new RectTransform[3];
+
+        private Text Guide(string caption, int size, Color tint)
+        {
+            var label = Instantiate(_roundLabel, _unitLayer, false);
+            label.name = caption;
+            label.text = caption;
+            label.fontSize = size;
+            label.resizeTextForBestFit = false;
+            label.fontStyle = FontStyle.Normal;
+            label.color = tint;
+            label.raycastTarget = false;
+            label.rectTransform.sizeDelta = new Vector2(120, 38);
+            var outline = label.gameObject.AddComponent<Outline>();
+            outline.effectColor = new Color32(5, 10, 26, 207);
+            outline.effectDistance = new Vector2(1, -1);
+            return label;
+        }
+
+        private void BuildLaneGuides()
+        {
+            string[] titles = { "左  路", "中  路", "右  路" };
+            for (int lane = 0; lane < 3; lane++)
+            {
+                RectTransform bar = Ui.Decoration(_unitLayer, "UI_顶部底", 0, 0, _worldStage.Grid ? 252 : 438, 40).rectTransform;
+                _laneTitles[lane] = bar;
+                Text title = Guide(titles[lane], 23, new Color32(255, 235, 193, 255));
+                title.transform.SetParent(bar, false);
+                title.rectTransform.anchoredPosition = Vector2.zero;
+                Ui.Decoration(title.transform, "UI_装饰条-右", _worldStage.Grid ? 87 : 136, 0, _worldStage.Grid ? 84 : 178, 21);
+                Ui.Decoration(title.transform, "UI_装饰条-右", _worldStage.Grid ? -87 : -136, 0, _worldStage.Grid ? 84 : 178, 21).rectTransform.localScale = new Vector3(-1, 1, 1);
+                for (int side = 0; side < 2; side++)
+                for (int row = 0; row < 2; row++)
+                {
+                    Color tint = side == 0 ? new Color32(185, 222, 255, 209) : new Color32(255, 210, 196, 209);
+                    _slotLabels[side, lane, row] = Guide(row == 0 ? "前  排" : "后  排", 21, tint);
+                }
+            }
+            RefreshLaneGuides();
+        }
+
+        private void RefreshLaneGuides()
+        {
+            for (int lane = 0; lane < 3; lane++)
+            {
+                RectTransform title = _laneTitles[lane];
+                if (title.gameObject.activeSelf == _anim) title.gameObject.SetActive(!_anim);
+                Vector3 center = Vector3.zero;
+                for (int side = 0; side < 2; side++)
+                for (int row = 0; row < 2; row++)
+                {
+                    Cell cell = _worldStage.At(side, lane, row);
+                    center += cell.Center;
+                    Text slot = _slotLabels[side, lane, row];
+                    slot.enabled = !_anim && cell.Occupants == 0;
+                    if (slot.enabled) slot.rectTransform.anchoredPosition = ProjectWorld(cell.Center);
+                }
+                if (!_anim)
+                {
+                    title.anchoredPosition = ProjectWorld(center * .25f);
+                    if (_worldStage.Grid) title.localScale = Vector3.one * Mathf.Lerp(1f, .70f, _drawerProgress);
+                }
             }
         }
 
@@ -183,49 +275,34 @@ namespace CardGame.UI
                 OnEnemyCellClick(cell.Lane, cell.Row);
         }
 
-        private static void PrepareWorldUnitLabels(RectTransform view, UnitPresenter presenter)
+        private void PrepareWorldUnitLabels(RectTransform view, UnitPresenter presenter)
         {
-            presenter.ArtworkLeft.enabled = false;
-            presenter.ArtworkRight.enabled = false;
-
-            var plate = new GameObject("Unit status", typeof(RectTransform), typeof(Image)).GetComponent<RectTransform>();
-            plate.SetParent(view, false);
-            plate.sizeDelta = new Vector2(128, 42);
-            plate.anchoredPosition = new Vector2(0, -13);
-            plate.GetComponent<Image>().color = new Color32(11, 18, 31, 242);
-
-            Image attackIcon = presenter.Attack.transform.parent.GetComponent<Image>();
-            Image healthIcon = presenter.Health.transform.parent.GetComponent<Image>();
-            MoveUnitLabel(presenter.Name, plate, new Vector2(0, 10), new Vector2(124, 21), 15);
-            MoveUnitLabel(presenter.Attack, plate, new Vector2(-32, -10), new Vector2(60, 22), 16);
-            MoveUnitLabel(presenter.Health, plate, new Vector2(32, -10), new Vector2(60, 22), 16);
-            if (attackIcon) attackIcon.enabled = false;
-            if (healthIcon) healthIcon.enabled = false;
-
-            if (presenter.Keywords.Length > 0 && presenter.Keywords[0].transform.parent is RectTransform keywords && keywords != view)
-                keywords.anchoredPosition = new Vector2(0, -45);
+            // 立绘与边框由场景模型渲染，保留预制体上的属性、名字和词条。
+            presenter.RightHalf.transform.parent.gameObject.SetActive(false);
+            if (_worldStage.LargeCards)
+            {
+                // 立绘放大后给数字和词条留固定边距，避免挡住角色。
+                foreach (Text stat in new[] { presenter.Attack, presenter.Health })
+                {
+                    var icon = (RectTransform)stat.transform.parent;
+                    icon.localScale = Vector3.one * .70f;
+                    icon.anchoredPosition = new Vector2(stat == presenter.Attack ? -36 : 36, -35);
+                }
+                var plate = (RectTransform)presenter.Name.transform.parent;
+                plate.sizeDelta = new Vector2(135, 20);
+                plate.anchoredPosition = new Vector2(0, -61);
+                plate.localScale = Vector3.one * .75f;
+                presenter.Name.rectTransform.sizeDelta = new Vector2(132, 20);
+                presenter.Name.resizeTextMaxSize = 16;
+                for (int i = 0; i < presenter.Keywords.Length; ++i)
+                {
+                    RectTransform badge = presenter.Keywords[i].rectTransform;
+                    badge.localScale = Vector3.one * .62f;
+                    badge.anchoredPosition = new Vector2(-34 + 26 * (i / 5), 36 - 13 * (i % 5));
+                }
+            }
             foreach (Graphic graphic in view.GetComponentsInChildren<Graphic>(true))
                 graphic.raycastTarget = false;
-        }
-
-        private static void MoveUnitLabel(Text label, RectTransform plate, Vector2 position, Vector2 size, int fontSize)
-        {
-            var rect = label.rectTransform;
-            rect.SetParent(plate, false);
-            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(.5f, .5f);
-            rect.anchoredPosition = position;
-            rect.sizeDelta = size;
-            label.alignment = TextAnchor.MiddleCenter;
-            label.fontSize = fontSize;
-            label.resizeTextForBestFit = true;
-            label.resizeTextMinSize = 12;
-            label.resizeTextMaxSize = fontSize;
-        }
-
-        private static void UpdateWorldUnitLabels(UnitPresenter presenter, Unit unit)
-        {
-            presenter.Attack.text = "攻 " + unit.atk;
-            presenter.Health.text = "血 " + Mathf.Max(0, unit.hp);
         }
 
         private void WorldArrival(Unit unit)
@@ -256,8 +333,9 @@ namespace CardGame.UI
 
             Color color = blocked ? Ice : Impact;
             StartCoroutine(_worldStage.FlashHit(piece, color));
-            StartCoroutine(_worldStage.Burst(piece.Cell.Center, color, 8, .26f));
-            if (!blocked) StartCoroutine(_worldStage.ImpactSlash(piece.Cell.Center));
+            Vector3 impact = _worldStage.LargeCards ? piece.Portrait.position - _worldCamera.transform.forward * .14f : piece.Cell.Center;
+            StartCoroutine(_worldStage.Burst(impact, color, 8, .26f));
+            if (!blocked) StartCoroutine(_worldStage.ImpactSlash(impact));
         }
 
         private IEnumerator WorldFusion(Ev battleEvent)
@@ -265,23 +343,101 @@ namespace CardGame.UI
             Battle25DStage stage = _worldStage;
             int subjectId = battleEvent.I("aUid");
             int materialId = battleEvent.I("bUid");
+            Unit result = FindUnit(battleEvent.I("uid"));
             Sound("fuse");
             if (stage.TryPiece(subjectId, out Piece subject) && stage.TryPiece(materialId, out Piece material))
+            {
+                if (_fusionEffect != null && result != null)
+                {
+                    yield return PlayFusionEffect(subject, material, result, battleEvent.B("boss"), subjectId, materialId);
+                    yield break;
+                }
                 yield return stage.AnimateFusion(subject, material);
+            }
 
             if (!_shown || !stage) yield break;
             RemoveWorldUnit(subjectId);
             RemoveWorldUnit(materialId);
-            Unit result = FindUnit(battleEvent.I("uid"));
             if (result != null)
             {
-                RebuildUnitView(result);
-                Banner(result.name + " · " + result.atk + " 攻 / " + result.hp + " 血",
-                    battleEvent.B("boss") ? C.red : C.gold);
-                UpdateHud();
+                ShowFusionResult(result, battleEvent.B("boss"));
                 if (stage.TryPiece(result.uid, out Piece visual))
                     yield return stage.RevealFusion(visual);
             }
+        }
+
+        private void ShowFusionResult(Unit result, bool boss)
+        {
+            RebuildUnitView(result);
+            if (!boss)
+                SetInfo(result.name, new[] { $"攻{result.atk} 血{result.hp}/{result.maxHp}", CardView.KwLines(result.kws) });
+            // Keep the central lane clear during the reveal. The hand hint is hidden during playback.
+            Floatie($"{result.name} · {result.atk} 攻 / {result.hp} 血", boss ? C.red : C.gold, 0, -249, 28);
+            UpdateHud();
+        }
+
+        private static CanvasGroup LabelFade(RectTransform label)
+        {
+            if (!label) return null;
+            return label.TryGetComponent<CanvasGroup>(out var group) ? group : label.gameObject.AddComponent<CanvasGroup>();
+        }
+
+        private IEnumerator PlayFusionEffect(Piece subject, Piece material, Unit result, bool boss,
+            int subjectId, int materialId)
+        {
+            Battle25DStage stage = _worldStage;
+            Transform camera = _worldCamera.transform;
+            Vector3 home = camera.position;
+            Vector3 offset = Vector3.ProjectOnPlane(subject.Portrait.position - home, camera.forward);
+            Piece product = stage.Put(result);
+            RectTransform oldLabel = GetView(subjectId), sourceLabel = GetView(materialId);
+            CanvasGroup fade = LabelFade(sourceLabel);
+            // Status plates render above the world. Fade only those crossing the raised portrait.
+            var overlaps = new List<(CanvasGroup group, float alpha)>();
+            Vector3 peak = subject.Portrait.position + camera.up * .33f;
+            foreach (var entry in _unitViews)
+            {
+                if (entry.Key == materialId || entry.Key == subjectId || !entry.Value ||
+                    !stage.TryPiece(entry.Key, out Piece other)) continue;
+                Vector3 delta = other.Portrait.position - peak;
+                if (!stage.LargeCards && (Mathf.Abs(Vector3.Dot(delta, camera.right)) > 1.2f ||
+                    Mathf.Abs(Vector3.Dot(delta, camera.up)) > 1f)) continue;
+                CanvasGroup group = LabelFade(entry.Value);
+                overlaps.Add((group, group.alpha));
+            }
+            bool swapped = false, landed = false;
+            float t = 0;
+            while (_shown && stage && stage == _worldStage)
+            {
+                // Hold one frame at peak brightness even if a slow frame crosses the swap.
+                if (!swapped && t >= FusionEffect.Swap)
+                {
+                    t = FusionEffect.Swap;
+                    swapped = true;
+                    if (oldLabel) oldLabel.gameObject.SetActive(false);
+                    ShowFusionResult(result, boss);
+                }
+                if (!landed && t >= FusionEffect.Land)
+                {
+                    Sound("land");
+                    landed = true;
+                }
+
+                _fusionEffect.Sample(t, material, subject, product);
+                float focus = Mathf.SmoothStep(0, 1, t / .27f) *
+                    (1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.93f, FusionEffect.Duration, t)));
+                _fusionZoom = (stage.LargeCards ? .12f : .085f) * focus;
+                camera.position = home + offset * _fusionZoom;
+                if (fade) fade.alpha = 1 - Mathf.InverseLerp(.19f, .38f, t);
+                foreach (var (group, alpha) in overlaps)
+                    if (group) group.alpha = alpha * (1 - focus);
+                if (t >= FusionEffect.Duration) break;
+                yield return null;
+                t = Mathf.Min(t + Time.deltaTime, FusionEffect.Duration);
+            }
+            if (!stage || stage != _worldStage) yield break;
+            RemoveWorldUnit(subjectId);
+            RemoveWorldUnit(materialId);
         }
 
         private void RemoveWorldUnit(int uid)

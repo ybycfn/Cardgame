@@ -28,6 +28,10 @@ namespace CardGame.UI
         [SerializeField] private CellBinding[] _playerCells, _enemyCells;
         [SerializeField] private BossSurface[] _bossSurfaces = Array.Empty<BossSurface>();
         [SerializeField] private bool _useWoodenCards;
+        [SerializeField] private bool _pairedLanes;
+        internal bool PairedLanes => _pairedLanes;
+        [SerializeField] private bool _gridLanes;
+        internal bool GridLanes => _gridLanes;
         [SerializeField] private bool _previewLampScoreEffect;
 
         private Material[] _replacedMaterials;

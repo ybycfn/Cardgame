@@ -30,8 +30,7 @@ namespace CardGame.EditorTools
                     enterChildren = true;
                     if (property.propertyPath == "m_Script") continue;
                     if (property.propertyType != SerializedPropertyType.ObjectReference) continue;
-                    if (script is ChapterInteractionPoint && property.propertyPath == "_discoveryMarker" && !property.objectReferenceValue)
-                        continue;
+                    if (!property.objectReferenceValue && OptionalReference(script, serialized, property.propertyPath)) continue;
                     if (!property.objectReferenceValue) throw new Exception(script.name + " 缺少引用：" + property.propertyPath);
                     references++;
                 }
@@ -61,6 +60,21 @@ namespace CardGame.EditorTools
                 if (prefab.GetComponentsInChildren<Component>(true).Any(c => !c)) throw new Exception(path + " 存在丢失脚本。");
             }
             Debug.Log($"[场景检查通过] {EditorSceneManager.GetActiveScene().name}，{references} 个组件引用有效。");
+        }
+
+        private static bool OptionalReference(MonoBehaviour script, SerializedObject serialized, string path)
+        {
+            if (script is ChapterInteractionPoint && path == "_discoveryMarker") return true;
+            if (script is MidtermDemoController && (path == "_companionPortrait" || path == "_panelSkin" ||
+                path == "_explorerTexture" || path == "_interactKeyIcon")) return true;
+            if (script is BattleScreen && path == "_objectivePromptSkin") return true;
+            if (!(script is Battle25DLayout)) return false;
+            if (path == "_panorama" || path == "_snow") return true;
+            // 无碰撞体的场景阵位由 Battle25DStage.BuildCellSurface 生成交互面和所有地形层。
+            if (!path.StartsWith("_playerCells.Array.data[") && !path.StartsWith("_enemyCells.Array.data[")) return false;
+            if (path.EndsWith(".Target")) return true;
+            if (!path.EndsWith(".Rim") && !path.EndsWith(".LaneTerrain") && !path.EndsWith(".RowTerrain")) return false;
+            return !serialized.FindProperty(path.Substring(0, path.LastIndexOf('.')) + ".Target").objectReferenceValue;
         }
     }
 }

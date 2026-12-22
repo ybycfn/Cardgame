@@ -18,6 +18,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text;
 using CardGame.Core;
 using CardGame.UI;
@@ -232,6 +233,22 @@ namespace CardGame.EditorTools
         }
 
         // ───────────────────────── 小工具 ─────────────────────────
+        // 随从12个V2 与旧交付目录有同名原画。合并导入时优先取目录末尾版本号较大的文件，
+        // 仅选择旧目录仍可显式回退。版本相同时沿用原先的最后一份。
+        private static int DeliveryVersion(string path)
+        {
+            string folder = Path.GetFileName(Path.GetDirectoryName(path));
+            int marker = folder.LastIndexOf("V", StringComparison.OrdinalIgnoreCase);
+            return marker >= 0 && int.TryParse(folder.Substring(marker + 1), out int version) ? version : 0;
+        }
+
+        private static IEnumerable<string> ReplacementFiles(string dir)
+        {
+            return Directory.GetFiles(dir, "*.*", SearchOption.AllDirectories)
+                .GroupBy(f => Path.GetFileName(f), StringComparer.OrdinalIgnoreCase)
+                .Select(group => group.OrderBy(DeliveryVersion).Last());
+        }
+
         /// <summary>
         /// 一键替换素材：把 dir（含子目录）下所有图片按「文件名 = 槽位名」复制进 Assets/Resources/Art/ 覆盖占位图。
         /// 支持 png / jpg / tga / bmp 等 Unity 能解码的格式，统一落成同名 PNG；
@@ -244,7 +261,7 @@ namespace CardGame.EditorTools
             Dictionary<string, ArtSlot> slots = new Dictionary<string, ArtSlot>();
             foreach (ArtSlot s in ArtIds.All) slots[s.file.ToLowerInvariant()] = s;
 
-            string[] files = Directory.GetFiles(dir, "*.*", SearchOption.AllDirectories);
+            var files = ReplacementFiles(dir);
             List<string> replaced = new List<string>();
             List<string> unknown = new List<string>();
             List<string> failed = new List<string>();

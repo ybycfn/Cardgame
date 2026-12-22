@@ -21,6 +21,72 @@ namespace CardGame.UI
         private float _attackRecoverAt;
         private Coroutine _shake;
 
+        [Header("可收起的手牌区")]
+        [SerializeField] private Button _handDrawerButton;
+        [SerializeField] private Text _handDrawerLabel;
+        [SerializeField] private Image _handDrawerBackground;
+        private CanvasGroup _handDrawerGroup;
+        private bool _drawerEnabled, _drawerOpen;
+        private float _drawerProgress;
+
+        private bool HandVisible => !_drawerEnabled || (_drawerOpen && _drawerProgress >= .85f);
+
+        private void InitHandDrawer()
+        {
+            _drawerEnabled = _worldStage && _worldStage.Grid && _handDrawerButton;
+            _drawerOpen = !_drawerEnabled;
+            _drawerProgress = _drawerOpen ? 1f : 0f;
+            if (!_handDrawerGroup) _handDrawerGroup = _handLayer.GetComponent<CanvasGroup>();
+            if (!_handDrawerGroup) _handDrawerGroup = _handLayer.gameObject.AddComponent<CanvasGroup>();
+            if (_handDrawerButton)
+            {
+                _handDrawerButton.gameObject.SetActive(_drawerEnabled);
+                _handDrawerButton.onClick.RemoveListener(ToggleHandDrawer);
+                _handDrawerButton.onClick.AddListener(ToggleHandDrawer);
+            }
+            RefreshHandDrawer(0);
+        }
+
+        public void ToggleHandDrawer()
+        {
+            if (!_drawerEnabled || !CanInteract) return;
+            if (_drawerOpen && _mode.kind != ModeKind.Idle) CancelSelection();
+            SetHandDrawer(!_drawerOpen);
+            Sound(_drawerOpen ? "select" : "cancel");
+        }
+
+        private void SetHandDrawer(bool open)
+        {
+            if (!_drawerEnabled) return;
+            _drawerOpen = open;
+            if (!open)
+            {
+                _fanHover = -1;
+                foreach (HandCard card in _fan) if (card) card.Hovered = false;
+                ApplyFanLayers(-1);
+            }
+            RefreshHandDrawer(0);
+        }
+
+        private void RefreshHandDrawer(float dt)
+        {
+            if (!_handDrawerGroup) return;
+            _drawerProgress = Mathf.MoveTowards(_drawerProgress, _drawerOpen ? 1f : 0f, dt * 5f);
+            float opacity = Mathf.SmoothStep(0f, 1f, _drawerProgress);
+            _handDrawerGroup.alpha = opacity;
+            _handDrawerGroup.blocksRaycasts = HandVisible;
+            _handDrawerGroup.interactable = HandVisible;
+            if (_handDrawerBackground)
+            {
+                Color tint = _handDrawerBackground.color;
+                tint.a = opacity;
+                _handDrawerBackground.color = tint;
+                _handDrawerBackground.raycastTarget = false;
+            }
+            if (_drawerEnabled && _handDrawerLabel && _display != null)
+                _handDrawerLabel.text = $"手牌 {_display.hand.Count}/{Rules.HandMax}    {(_drawerOpen ? "收起 ▾" : "展开 ▴")}";
+        }
+
         private bool CanInteract
         {
             get { return _shown && _battle != null && !_anim && !_ended && _battle.over == BattleResult.None
@@ -37,7 +103,8 @@ namespace CardGame.UI
             Button end = _endBtn.GetComponent<Button>();
             if (end) end.interactable = allowed && _mode.kind == ModeKind.Idle;
             Ui.SetGray(_endBtn.gameObject, !allowed || _mode.kind != ModeKind.Idle);
-            foreach (HandCard card in _fan) if (card) card.InteractionEnabled = allowed;
+            if (_handDrawerButton && _drawerEnabled) _handDrawerButton.interactable = allowed;
+            foreach (HandCard card in _fan) if (card) card.InteractionEnabled = allowed && HandVisible;
             if (_battle != null) UpdateExplorationWeapon();
         }
 
@@ -46,7 +113,8 @@ namespace CardGame.UI
             if (!CanInteract) return;
             bool cancel = Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
             bool right = Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame;
-            if (cancel || (right && _mode.kind != ModeKind.Idle)) CancelSelection();
+            if (cancel && _mode.kind == ModeKind.Idle && _drawerEnabled && _drawerOpen) SetHandDrawer(false);
+            else if (cancel || (right && _mode.kind != ModeKind.Idle)) CancelSelection();
             else if (right && _fanHover >= 0 && _fanHover < _fan.Count)
             {
                 HandCard hovered = _fan[_fanHover];
@@ -85,10 +153,15 @@ namespace CardGame.UI
             _fan.Clear();
             int count = _display.hand.Count;
             float middle = (count - 1) * 0.5f;
-            _handScale = Mathf.Clamp(HandMaxWidth / (CardView.CardW * (count + 0.66f)), 0.50f, HandCardScaleMax);
+            // 按叠放后的总宽度缩放，避免多张手牌同时缩小又过度重叠。
+            float spacing = _drawerEnabled ? .72f : HandSpacing;
+            float span = 1f + Mathf.Max(0, count - 1) * spacing;
+            float maxScale = _drawerEnabled ? .90f : HandCardScaleMax;
+            float maxWidth = _drawerEnabled ? 1080f : HandMaxWidth;
+            _handScale = Mathf.Clamp(maxWidth / (CardView.CardW * span), .5f, maxScale);
             float width = CardView.CardW * _handScale;
             float height = CardView.CardH * _handScale;
-            float angle = Mathf.Clamp(3.2f * count, 6f, 20f);
+            float angle = Mathf.Clamp(3.5f * count, 6f, _drawerEnabled ? 12f : 16f);
             for (int i = 0; i < count; i++)
             {
                 CardInst data = _display.hand[i];
@@ -113,16 +186,17 @@ namespace CardGame.UI
                 fan.BaseAngle = -t * angle;
                 fan.BaseScale = _handScale;
                 fan.Lift = HandLift * Mathf.Max(0.75f, _handScale / 0.72f);
-                fan.HoverScale = _handScale * HandGrow;
+                fan.HoverScale = _handScale * (_drawerEnabled ? 1.14f : HandGrow);
                 fan.HoverAngle = fan.BaseAngle * HandTiltKeep;
                 fan.Pinned = (_mode.kind == ModeKind.Placing || _mode.kind == ModeKind.Targeting) && _mode.iid == data.iid;
                 fan.Hovered = false;
-                fan.InteractionEnabled = CanInteract;
+                fan.InteractionEnabled = CanInteract && HandVisible;
                 presenter.Selection.SetActive(fan.Pinned);
                 // 清除旧的灰度后再绑定，避免复用视图时缓存旧色覆盖选择态。
                 Ui.SetGray(fan.Card.gameObject, _display.energy < data.cost);
                 if (created) fan.Init();
-                fan.TargetPosition = new Vector2(t * middle * width, HandBaseY - Mathf.Abs(t) * HandArcDrop);
+                fan.TargetPosition = new Vector2((i - middle) * width * spacing,
+                    (_drawerEnabled ? -382f : HandBaseY) - t * t * HandArcDrop);
                 fan.SetOrder(i);
                 _fan.Add(fan);
                 _handCards[data.iid] = fan.Card;
@@ -274,9 +348,16 @@ namespace CardGame.UI
                     Overlays.ShowCardDetail(_app, data);
                 });
             }
+            // 收起未使用的增援行。标题与牌列锚定顶部，摘要跟随底边。
+            var panel = (RectTransform)_intentSummary.transform.parent;
+            if (panel.pivot.y == 1f)
+            {
+                int visible = Mathf.Min(intent.deploys.Count, _intentCards.Length);
+                panel.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 134f + visible * 90f);
+            }
             string summary = intent.deploys.Count == 0 ? "下回合暂无增援" : "下回合增援 " + intent.deploys.Count + " 张";
             if (intent.deploys.Count > _intentCards.Length) summary += "（另有 " + (intent.deploys.Count - _intentCards.Length) + " 张）";
-            summary += " · 在场 " + intent.attackers + " 名敌人";
+            summary += "\n在场 " + intent.attackers + " 名敌人";
             if (intent.willFuse) summary += "\nBOSS 将融合随从";
             string objective = ObjectiveIntent();
             if (objective.Length > 0) summary += "\n" + objective;

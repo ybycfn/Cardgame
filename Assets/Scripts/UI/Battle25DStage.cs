@@ -21,6 +21,10 @@ namespace CardGame.UI
         private Transform _backdrop, _world, _effects;
         private Camera _camera;
         private Battle25DLayout _layout;
+        internal bool Paired => _layout && _layout.PairedLanes;
+        internal bool Grid => _layout && _layout.GridLanes;
+        internal bool LargeCards => Paired || Grid;
+        internal float PortraitScale => Grid ? 1.92f / CardWidth : Paired ? 2.22f / CardWidth : 1f;
         private Shader _shader;
         private readonly Cell[,,] _cells = new Cell[2, 3, 2];
         private readonly Dictionary<int, Piece> _pieces = new Dictionary<int, Piece>();
@@ -36,6 +40,7 @@ namespace CardGame.UI
             internal Vector3 Center;
             internal MeshRenderer Rim, LaneTerrain, RowTerrain, Objective;
             internal bool HideRimWhenIdle;
+            internal int Occupants; // 融合切换时，原随从与产物短暂共用同一格。
         }
 
         internal sealed class Piece
@@ -80,6 +85,11 @@ namespace CardGame.UI
         internal Vector3 HeroTarget(int side, int lane)
         {
             Vector3 rear = _cells[side, lane, 1].Center;
+            if (Paired)
+            {
+                Vector3 origin = _cells[side, lane, 0].Center;
+                return new Vector3(origin.x, rear.y, rear.z + (side == 0 ? -2.4f : 2.4f));
+            }
             Vector3 forward = (_cells[side, lane, 0].Center - rear).normalized;
             return rear - forward * 1.22f + Vector3.up * .14f;
         }
@@ -106,6 +116,7 @@ namespace CardGame.UI
             {
                 piece = CreatePiece(unit);
                 _pieces.Add(unit.uid, piece);
+                piece.Cell.Occupants++;
             }
             return piece;
         }
@@ -127,6 +138,7 @@ namespace CardGame.UI
 
         private void RemoveVisual(Piece piece)
         {
+            piece.Cell.Occupants--;
             _pickTargets.Remove(piece.Collider);
             piece.Root.gameObject.SetActive(false);
             Destroy(piece.Root.gameObject);
@@ -157,6 +169,7 @@ namespace CardGame.UI
                 tint.a = .62f;
                 cell.Rim.enabled = true;
             }
+            if (LargeCards) _effectBlock.SetFloat("_Pulse", 1f);
             _effectBlock.SetColor(TintId, tint);
             cell.Rim.SetPropertyBlock(_effectBlock);
         }
@@ -402,6 +415,19 @@ namespace CardGame.UI
                     Side = (Side)side, Lane = lane, Row = row, Center = binding.Anchor.position,
                     Rim = binding.Rim, LaneTerrain = binding.LaneTerrain, RowTerrain = binding.RowTerrain
                 };
+                if (LargeCards)
+                {
+                    // 保留原有格位和碰撞体的绑定。空位底色与选中描边使用同一张面。
+                    var pad = TerrainSurface(_world, "Deployment slot", 0, binding.SurfaceSize);
+                    pad.transform.position = cell.Center;
+                    var ink = StageMaterial(side == 0 ? new Color32(122, 199, 240, 255)
+                        : new Color32(232, 157, 142, 255), blend: true);
+                    ink.SetFloat("_Slot", 1);
+                    ink.renderQueue = 2950;
+                    pad.sharedMaterial = ink;
+                    pad.enabled = true;
+                    cell.Rim = pad;
+                }
                 _cells[side, lane, row] = cell;
                 BoxCollider target = binding.Target ? binding.Target : BuildCellSurface(cell, binding.SurfaceSize);
                 _pickTargets.Add(target, cell);
@@ -438,6 +464,8 @@ namespace CardGame.UI
             float minimumWidth = _layout ? _layout.MinimumViewWidth : 5.65f;
             _camera.orthographicSize = Mathf.Max(minimumHeight, minimumWidth / aspect) * scale;
             if (!_backdrop) return;
+            if (Grid)
+                _backdrop.position = _camera.transform.position + _camera.transform.forward * 45f;
             float height = _camera.orthographicSize * 2;
             float imageHeight = height * Mathf.Max(1f, aspect / (16f / 9f));
             _backdrop.localScale = new Vector3(imageHeight * 16f / 9f, imageHeight, 1);
@@ -507,6 +535,11 @@ namespace CardGame.UI
             return mesh;
         }
 
+        // 模型与 104px 的随从信息层共用基准宽度，整体缩放也作用于碰撞体。
+        internal const float CardWidth = 1.26f;
+        private const float FaceScale = CardWidth / 1.04f;
+        private const float CardHeight = CardWidth * 144f / 140f;
+
         private Piece CreatePiece(Unit unit)
         {
             Cell cell = _cells[(int)unit.side, unit.lane, unit.row];
@@ -514,11 +547,23 @@ namespace CardGame.UI
             Transform root = Child(_world, unit.name);
             root.position = cell.Center + Vector3.up * PieceStandHeight;
             Material rim = unit.fused ? _goldStone : unit.side == Side.Player ? _playerRim : _enemyRim;
-            Surface(root, "Contact shadow", _disc, _shadow, new Vector3(0, -.019f, .04f), new Vector3(1.48f, 1, .88f));
-            Slab(root, "Stand", _pieceBack, Vector3.up * .027f, new Vector3(.99f, .13f, .51f));
-            Slab(root, "Stand inlay", woodenCard ? _pieceBack : rim, Vector3.up * .094f, new Vector3(.92f, .035f, .46f));
+            bool framed = _layout && !woodenCard;
+            if (!framed)
+            {
+                Surface(root, "Contact shadow", _disc, _shadow, new Vector3(0, -.019f, .04f), new Vector3(1.48f, 1, .88f));
+                Slab(root, "Stand", _pieceBack, Vector3.up * .027f, new Vector3(.99f, .13f, .51f));
+                Slab(root, "Stand inlay", woodenCard ? _pieceBack : rim, Vector3.up * .094f, new Vector3(.92f, .035f, .46f));
+            }
             Transform art = Child(root, "Portrait");
-            if (woodenCard)
+            if (framed)
+            {
+                art.rotation = _camera.transform.rotation;
+                // 沿视线抬离棋盘，保持卡面朝向镜头且下沿不会被格子遮挡。
+                art.localPosition = LargeCards ? art.up * .09f - art.forward * 1.42f
+                    : art.up * .055f - art.forward * .85f;
+                art.localScale = Vector3.one * PortraitScale;
+            }
+            else if (woodenCard)
             {
                 BuildWoodenCard(art, rim);
             }
@@ -530,10 +575,13 @@ namespace CardGame.UI
                 Surface(art, "Bezel", _quad, _pieceBack, new Vector3(0, 0, .009f), new Vector3(1.19f, 1.015f, 1));
             }
             Surface(art, "Artwork", _quad, Portrait(unit.artIds.FirstOrDefault()),
-                Vector3.forward * (woodenCard ? WoodenArtworkDepth : 0f), new Vector3(1.12f, .945f, 1));
+                Vector3.forward * (woodenCard ? WoodenArtworkDepth : 0f), framed ? new Vector3(.96f * FaceScale, .98f * FaceScale, 1) : new Vector3(1.12f, .945f, 1));
+            if (!woodenCard)
+                Surface(art, "Portrait frame", _quad, Portrait(ArtIds.PortraitFrame),
+                    Vector3.back * .005f, framed ? new Vector3(CardWidth, CardHeight, 1) : new Vector3(1.23f, 1.055f, 1));
             if (unit.fused && unit.artIds.Length > 1)
             {
-                var corner = new Vector3(.43f, -.30f, -.016f);
+                var corner = framed ? new Vector3(.266f * FaceScale, .225f * FaceScale, -.016f) : new Vector3(.43f, -.30f, -.016f);
                 Surface(art, "Material border", _quad, _goldStone, corner, new Vector3(.39f, .36f, 1));
                 Surface(art, "Material portrait", _quad, Portrait(unit.artIds[1]), corner - Vector3.forward * .008f,
                     new Vector3(.32f, .29f, 1));
@@ -543,6 +591,13 @@ namespace CardGame.UI
             {
                 hit.center = Vector3.forward * .05f;
                 hit.size = new Vector3(WoodenCardWidth, WoodenCardHeight, .18f);
+            }
+            else if (framed)
+            {
+                // 名字条也属于当前随从，避免点击下沿时落到相邻空格。
+                const float labelHeight = .20f * FaceScale;
+                hit.center = Vector3.down * (labelHeight * .5f);
+                hit.size = new Vector3(CardWidth, CardHeight + labelHeight, .12f);
             }
             else hit.size = new Vector3(1.26f, 1.08f, .12f);
             _pickTargets.Add(hit, cell);
@@ -556,7 +611,7 @@ namespace CardGame.UI
             if (!_portraits.TryGetValue(id, out Material material))
             {
                 Texture texture = Ui.Spr(id)?.texture;
-                material = StageMaterial(texture ? Color.white : new Color32(69, 107, 125, 255), texture: texture);
+                material = StageMaterial(texture ? Color.white : new Color32(69, 107, 125, 255), texture: texture, blend: id == ArtIds.PortraitFrame);
                 _portraits.Add(id, material);
             }
             return material;

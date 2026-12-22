@@ -17,7 +17,7 @@ namespace CardGame.UI
             Vector2 to = transform.parent.InverseTransformPoint(To.position);
             Vector2 delta = to - from;
             rect.anchoredPosition = (from + to) * .5f;
-            rect.sizeDelta = new Vector2(delta.magnitude, Thickness);
+            rect.sizeDelta = new Vector2(Mathf.Max(0, delta.magnitude - 114), Thickness);
             rect.localRotation = Quaternion.Euler(0, 0, Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg);
         }
     }

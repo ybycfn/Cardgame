@@ -1,0 +1,2667 @@
+fileFormatVersion: 2
+guid: f928cef77211b5e4190cc177b19c74c3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3166566732015771295
+    second: Pier_0
+  - first:
+      213: 6136771744762009855
+    second: Pier_1
+  - first:
+      213: -5852033670587542914
+    second: Pier_2
+  - first:
+      213: 803578758262243066
+    second: Pier_3
+  - first:
+      213: -1348478474994082117
+    second: Pier_4
+  - first:
+      213: -4376691793902914247
+    second: Pier_5
+  - first:
+      213: 3749757400885034495
+    second: Pier_6
+  - first:
+      213: 5778279723372527373
+    second: Pier_7
+  - first:
+      213: -7616626970742898401
+    second: Pier_8
+  - first:
+      213: -485133267508147993
+    second: Pier_9
+  - first:
+      213: 106477188725483581
+    second: Pier_10
+  - first:
+      213: -8981077569695012633
+    second: Pier_11
+  - first:
+      213: -5218783959771219786
+    second: Pier_12
+  - first:
+      213: 1882139228350911978
+    second: Pier_13
+  - first:
+      213: 1954213874927954409
+    second: Pier_14
+  - first:
+      213: -3223156441486914152
+    second: Pier_15
+  - first:
+      213: 8583606482764486792
+    second: Pier_16
+  - first:
+      213: -7242108618109565936
+    second: Pier_17
+  - first:
+      213: -920436984123028865
+    second: Pier_18
+  - first:
+      213: -2567477454126029060
+    second: Pier_19
+  - first:
+      213: 573571341660013172
+    second: Pier_20
+  - first:
+      213: 7900295935225428334
+    second: Pier_21
+  - first:
+      213: 3968599019233343015
+    second: Pier_22
+  - first:
+      213: 1120535198519180268
+    second: Pier_23
+  - first:
+      213: 4072251402087308375
+    second: Pier_24
+  - first:
+      213: 8986609900428785104
+    second: Pier_25
+  - first:
+      213: 3961426278629141888
+    second: Pier_26
+  - first:
+      213: -5657876643072651716
+    second: Pier_27
+  - first:
+      213: 7489239339850429232
+    second: Pier_28
+  - first:
+      213: 7173362755772006884
+    second: Pier_29
+  - first:
+      213: -2136039399403760144
+    second: Pier_30
+  - first:
+      213: 2812109656813453435
+    second: Pier_31
+  - first:
+      213: 7696328412179190903
+    second: Pier_32
+  - first:
+      213: -1520578927678998067
+    second: Pier_33
+  - first:
+      213: -2160578277995810585
+    second: Pier_34
+  - first:
+      213: 8949928899814962077
+    second: Pier_35
+  - first:
+      213: 7055539715707265257
+    second: Pier_36
+  - first:
+      213: -2820092490028098898
+    second: Pier_37
+  - first:
+      213: -6572765061229134478
+    second: Pier_38
+  - first:
+      213: 2616553928731820708
+    second: Pier_39
+  - first:
+      213: 1437466874364211947
+    second: Pier_40
+  - first:
+      213: -3166765641358925494
+    second: Pier_41
+  - first:
+      213: 2165424826230322605
+    second: Pier_42
+  - first:
+      213: 5718635402010578208
+    second: Pier_43
+  - first:
+      213: 2248860028313192243
+    second: Pier_44
+  - first:
+      213: 3415107428024447327
+    second: Pier_45
+  - first:
+      213: 5039185806666068614
+    second: Pier_46
+  - first:
+      213: 6581361066370035169
+    second: Pier_47
+  - first:
+      213: -7836593549141214379
+    second: Pier_48
+  - first:
+      213: -9194075072254535629
+    second: Pier_49
+  - first:
+      213: 6881611524584144632
+    second: Pier_50
+  - first:
+      213: 5126664718467187104
+    second: Pier_51
+  - first:
+      213: -7196069705001152984
+    second: Pier_52
+  - first:
+      213: -5138036994598847102
+    second: Pier_53
+  - first:
+      213: -2820269885368076618
+    second: Pier_54
+  - first:
+      213: 2313269482409623612
+    second: Pier_55
+  - first:
+      213: 2699784808486828423
+    second: Pier_56
+  - first:
+      213: 1841768103906079438
+    second: Pier_57
+  - first:
+      213: 8677996239492277557
+    second: Pier_58
+  - first:
+      213: 4865854678305034409
+    second: Pier_59
+  - first:
+      213: -791223984832359916
+    second: Pier_60
+  - first:
+      213: 5217538464580763070
+    second: Pier_61
+  - first:
+      213: -330035780175506330
+    second: Pier_62
+  - first:
+      213: 760466045380927956
+    second: Pier_63
+  - first:
+      213: -887493202571613723
+    second: Pier_64
+  - first:
+      213: -5484119439684162713
+    second: Pier_65
+  - first:
+      213: -8137334165609028518
+    second: Pier_66
+  - first:
+      213: -8003438040762025760
+    second: Pier_67
+  - first:
+      213: -6894614864950218394
+    second: Pier_68
+  - first:
+      213: -817471063031242847
+    second: Pier_69
+  - first:
+      213: -8306890755432638821
+    second: Pier_70
+  - first:
+      213: 4231790537596320834
+    second: Pier_71
+  - first:
+      213: -1993594654861049507
+    second: Pier_72
+  - first:
+      213: -943615365038508187
+    second: Pier_73
+  - first:
+      213: 8100044188918127197
+    second: Pier_74
+  - first:
+      213: -5790561569847059733
+    second: Pier_75
+  - first:
+      213: 4053917448607746335
+    second: Pier_76
+  - first:
+      213: 5814174444696905467
+    second: Pier_77
+  - first:
+      213: -4122110037925447632
+    second: Pier_78
+  - first:
+      213: -352032483498645549
+    second: Pier_79
+  - first:
+      213: -8252812005087224237
+    second: Pier_80
+  - first:
+      213: -4925665237449393528
+    second: Pier_81
+  - first:
+      213: -4649630787890710610
+    second: Pier_82
+  - first:
+      213: 1456276981578597698
+    second: Pier_83
+  - first:
+      213: -7875477154589351784
+    second: Pier_84
+  - first:
+      213: 133685279522693021
+    second: Pier_85
+  - first:
+      213: -7886641226318872228
+    second: Pier_86
+  - first:
+      213: 1985403373320162039
+    second: Pier_87
+  - first:
+      213: -2503059051365525310
+    second: Pier_88
+  - first:
+      213: 6099715826528020397
+    second: Pier_89
+  - first:
+      213: -1264648302114890836
+    second: Pier_90
+  - first:
+      213: -2363832153391743662
+    second: Pier_91
+  - first:
+      213: 7216889442762531237
+    second: Pier_92
+  - first:
+      213: -292950482803785960
+    second: Pier_93
+  - first:
+      213: -5780555209031942930
+    second: Pier_94
+  - first:
+      213: 8904479822159764423
+    second: Pier_95
+  - first:
+      213: 5404802333950031472
+    second: Pier_96
+  - first:
+      213: 6675442508220686978
+    second: Pier_97
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Pier_0
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 924
+        width: 19
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9e9e536aa7e1fb20800000000000000
+      internalID: 3166566732015771295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_1
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 930
+        width: 49
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff8913a43613a2550800000000000000
+      internalID: 6136771744762009855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_2
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 891
+        width: 32
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e72110bc16669cea0800000000000000
+      internalID: -5852033670587542914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_3
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 926
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afe35438f92e62b00800000000000000
+      internalID: 803578758262243066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_4
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 926
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbe97b6b8fd394de0800000000000000
+      internalID: -1348478474994082117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_5
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 910
+        width: 43
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 935bc0d800ed243c0800000000000000
+      internalID: -4376691793902914247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_6
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 930
+        width: 24
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffdf4a13d70d90430800000000000000
+      internalID: 3749757400885034495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_7
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 914
+        width: 54
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0f36743bc2903050800000000000000
+      internalID: 5778279723372527373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_8
+      rect:
+        serializedVersion: 2
+        x: 673
+        y: 875
+        width: 35
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f11c53eef1e4c4690800000000000000
+      internalID: -7616626970742898401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_9
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 916
+        width: 63
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e8c3711dd57449f0800000000000000
+      internalID: -485133267508147993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_10
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 930
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d382aa260784a7100800000000000000
+      internalID: 106477188725483581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_11
+      rect:
+        serializedVersion: 2
+        x: 894
+        y: 907
+        width: 30
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e8a91eb88dcc5380800000000000000
+      internalID: -8981077569695012633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_12
+      rect:
+        serializedVersion: 2
+        x: 925
+        y: 922
+        width: 38
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b8745e83a72397b0800000000000000
+      internalID: -5218783959771219786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_13
+      rect:
+        serializedVersion: 2
+        x: 1033
+        y: 778
+        width: 136
+        height: 163
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae51fabf7a3be1a10800000000000000
+      internalID: 1882139228350911978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_14
+      rect:
+        serializedVersion: 2
+        x: 1186
+        y: 804
+        width: 155
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e968365a23ce1b10800000000000000
+      internalID: 1954213874927954409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_15
+      rect:
+        serializedVersion: 2
+        x: 1409
+        y: 928
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89d09a12b4c0543d0800000000000000
+      internalID: -3223156441486914152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_16
+      rect:
+        serializedVersion: 2
+        x: 1475
+        y: 909
+        width: 23
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 888dae04e981f1770800000000000000
+      internalID: 8583606482764486792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_17
+      rect:
+        serializedVersion: 2
+        x: 1513
+        y: 927
+        width: 29
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 014c8c8059cde7b90800000000000000
+      internalID: -7242108618109565936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_18
+      rect:
+        serializedVersion: 2
+        x: 1541
+        y: 916
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7a073b8073f933f0800000000000000
+      internalID: -920436984123028865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_19
+      rect:
+        serializedVersion: 2
+        x: 1549
+        y: 916
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf66ef9cbdc7e5cd0800000000000000
+      internalID: -2567477454126029060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_20
+      rect:
+        serializedVersion: 2
+        x: 1622
+        y: 907
+        width: 24
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4724df8a81cb5f700800000000000000
+      internalID: 573571341660013172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_21
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 816
+        width: 64
+        height: 109
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e69f297ab4d73ad60800000000000000
+      internalID: 7900295935225428334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_22
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 869
+        width: 45
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 726fd5d08cb431730800000000000000
+      internalID: 3968599019233343015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_23
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 863
+        width: 25
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cebbe0283d0fc8f00800000000000000
+      internalID: 1120535198519180268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_24
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 910
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75c1081131b838830800000000000000
+      internalID: 4072251402087308375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_25
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 907
+        width: 36
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d5f012671ad6bc70800000000000000
+      internalID: 8986609900428785104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_26
+      rect:
+        serializedVersion: 2
+        x: 830
+        y: 883
+        width: 23
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08d669d3630d9f630800000000000000
+      internalID: 3961426278629141888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_27
+      rect:
+        serializedVersion: 2
+        x: 926
+        y: 907
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3eccaa7b2f2b71b0800000000000000
+      internalID: -5657876643072651716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_28
+      rect:
+        serializedVersion: 2
+        x: 937
+        y: 909
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0337aa9ff7f1fe760800000000000000
+      internalID: 7489239339850429232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_29
+      rect:
+        serializedVersion: 2
+        x: 951
+        y: 796
+        width: 59
+        height: 121
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e1cec69b67ec8360800000000000000
+      internalID: 7173362755772006884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_30
+      rect:
+        serializedVersion: 2
+        x: 1206
+        y: 874
+        width: 49
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f5dc44cb734b52e0800000000000000
+      internalID: -2136039399403760144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_31
+      rect:
+        serializedVersion: 2
+        x: 1364
+        y: 816
+        width: 132
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b70cfcb65de960720800000000000000
+      internalID: 2812109656813453435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_32
+      rect:
+        serializedVersion: 2
+        x: 1527
+        y: 784
+        width: 128
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 774dfaaf9e9deca60800000000000000
+      internalID: 7696328412179190903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_33
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 802
+        width: 71
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc9bfba8581d5eae0800000000000000
+      internalID: -1520578927678998067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_34
+      rect:
+        serializedVersion: 2
+        x: 898
+        y: 881
+        width: 19
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e072aed0851402e0800000000000000
+      internalID: -2160578277995810585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_35
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 897
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9339766ae8843c70800000000000000
+      internalID: 8949928899814962077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_36
+      rect:
+        serializedVersion: 2
+        x: 1632
+        y: 874
+        width: 27
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e064655dff4ae160800000000000000
+      internalID: 7055539715707265257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_37
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 866
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eaad02262d40dd8d0800000000000000
+      internalID: -2820092490028098898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_38
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 861
+        width: 33
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27db6553009d8c4a0800000000000000
+      internalID: -6572765061229134478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_39
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 863
+        width: 35
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a286b16feddf4420800000000000000
+      internalID: 2616553928731820708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_40
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 820
+        width: 13
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be2bed69188e2f310800000000000000
+      internalID: 1437466874364211947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_41
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 781
+        width: 79
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a41a3eb6d636d04d0800000000000000
+      internalID: -3166765641358925494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_42
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 861
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da5354318622d0e10800000000000000
+      internalID: 2165424826230322605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_43
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 859
+        width: 94
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02d40d8799cac5f40800000000000000
+      internalID: 5718635402010578208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_44
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 857
+        width: 29
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 337ce21e74e853f10800000000000000
+      internalID: 2248860028313192243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_45
+      rect:
+        serializedVersion: 2
+        x: 637
+        y: 859
+        width: 23
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f51f13d9c16e46f20800000000000000
+      internalID: 3415107428024447327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_46
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 851
+        width: 16
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 682758bdac8cee540800000000000000
+      internalID: 5039185806666068614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_47
+      rect:
+        serializedVersion: 2
+        x: 1075
+        y: 877
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ed62933501b55b50800000000000000
+      internalID: 6581361066370035169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_48
+      rect:
+        serializedVersion: 2
+        x: 1501
+        y: 859
+        width: 54
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55bf156efa3de3390800000000000000
+      internalID: -7836593549141214379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_49
+      rect:
+        serializedVersion: 2
+        x: 1656
+        y: 844
+        width: 16
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3389eff1f65186080800000000000000
+      internalID: -9194075072254535629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_50
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 857
+        width: 23
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fe7215a835608f50800000000000000
+      internalID: 6881611524584144632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_51
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 862
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a1c3c23662952740800000000000000
+      internalID: 5126664718467187104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_52
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 861
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82ec47ecabc622c90800000000000000
+      internalID: -7196069705001152984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_53
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 859
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28dbe1e639602b8b0800000000000000
+      internalID: -5138036994598847102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_54
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 792
+        width: 68
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b677ef4b736cd8d0800000000000000
+      internalID: -2820269885368076618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_55
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 834
+        width: 79
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3007c886526a1020800000000000000
+      internalID: 2313269482409623612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_56
+      rect:
+        serializedVersion: 2
+        x: 1083
+        y: 845
+        width: 14
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7897adfaaff877520800000000000000
+      internalID: 2699784808486828423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_57
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 859
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec277f715564f8910800000000000000
+      internalID: 1841768103906079438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_58
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 784
+        width: 68
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 535ec111a9f6e6870800000000000000
+      internalID: 8677996239492277557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_59
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 786
+        width: 26
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a05b0dac0df68340800000000000000
+      internalID: 4865854678305034409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_60
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 802
+        width: 33
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4125c465af10505f0800000000000000
+      internalID: -791223984832359916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_61
+      rect:
+        serializedVersion: 2
+        x: 906
+        y: 800
+        width: 46
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebdf54ff69b686840800000000000000
+      internalID: 5217538464580763070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_62
+      rect:
+        serializedVersion: 2
+        x: 1431
+        y: 798
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 664587fd43a7b6bf0800000000000000
+      internalID: -330035780175506330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_63
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 780
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d12da2d6d7bd8a00800000000000000
+      internalID: 760466045380927956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_64
+      rect:
+        serializedVersion: 2
+        x: 633
+        y: 786
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e9252862adfea3f0800000000000000
+      internalID: -887493202571613723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_65
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1672
+        height: 781
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76bafcbfc6e74e3b0800000000000000
+      internalID: -5484119439684162713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_66
+      rect:
+        serializedVersion: 2
+        x: 377
+        y: 761
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a54693890b1621f80800000000000000
+      internalID: -8137334165609028518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_67
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 80
+        width: 5
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e8f78681831ee090800000000000000
+      internalID: -8003438040762025760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_68
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 80
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 661b38f3f486150a0800000000000000
+      internalID: -6894614864950218394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_69
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 78
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1af9cd93662c7a4f0800000000000000
+      internalID: -817471063031242847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_70
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 82
+        width: 85
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b961676aedef7bc80800000000000000
+      internalID: -8306890755432638821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_71
+      rect:
+        serializedVersion: 2
+        x: 655
+        y: 64
+        width: 27
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24cb94da2175aba30800000000000000
+      internalID: 4231790537596320834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_72
+      rect:
+        serializedVersion: 2
+        x: 965
+        y: 76
+        width: 35
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d51c3e259345554e0800000000000000
+      internalID: -1993594654861049507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_73
+      rect:
+        serializedVersion: 2
+        x: 1083
+        y: 29
+        width: 317
+        height: 196
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 567774233da97e2f0800000000000000
+      internalID: -943615365038508187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_74
+      rect:
+        serializedVersion: 2
+        x: 1626
+        y: 56
+        width: 27
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5a9e612643296070800000000000000
+      internalID: 8100044188918127197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_75
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 64
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: beadc339eeac3afa0800000000000000
+      internalID: -5790561569847059733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_76
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 62
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f19c501e078624830800000000000000
+      internalID: 4053917448607746335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_77
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 70
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf620564ad810b050800000000000000
+      internalID: 5814174444696905467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_78
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 61
+        width: 20
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 038b168a2c25bc6c0800000000000000
+      internalID: -4122110037925447632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_79
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 25
+        width: 23
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d72aa742545d1bf0800000000000000
+      internalID: -352032483498645549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_80
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 16
+        width: 28
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35e52b6e43f187d80800000000000000
+      internalID: -8252812005087224237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_81
+      rect:
+        serializedVersion: 2
+        x: 683
+        y: 48
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88ab657509584abb0800000000000000
+      internalID: -4925665237449393528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_82
+      rect:
+        serializedVersion: 2
+        x: 976
+        y: 23
+        width: 23
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea7fd07ee61397fb0800000000000000
+      internalID: -4649630787890710610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_83
+      rect:
+        serializedVersion: 2
+        x: 1415
+        y: 48
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2450295f23cb53410800000000000000
+      internalID: 1456276981578597698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_84
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 23
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8906ff3014fa4b290800000000000000
+      internalID: -7875477154589351784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_85
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 23
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9f16adad02fad100800000000000000
+      internalID: 133685279522693021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_86
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 21
+        width: 18
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c51005207950d8290800000000000000
+      internalID: -7886641226318872228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_87
+      rect:
+        serializedVersion: 2
+        x: 691
+        y: 31
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fa4c9259d19d8b10800000000000000
+      internalID: 1985403373320162039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_88
+      rect:
+        serializedVersion: 2
+        x: 954
+        y: 21
+        width: 18
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c81887fd09534dd0800000000000000
+      internalID: -2503059051365525310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_89
+      rect:
+        serializedVersion: 2
+        x: 969
+        y: 15
+        width: 11
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da7e70ff93b86a450800000000000000
+      internalID: 6099715826528020397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_90
+      rect:
+        serializedVersion: 2
+        x: 1429
+        y: 21
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cab14a2d111137ee0800000000000000
+      internalID: -1264648302114890836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_91
+      rect:
+        serializedVersion: 2
+        x: 1441
+        y: 27
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25d307c3e2bf13fd0800000000000000
+      internalID: -2363832153391743662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_92
+      rect:
+        serializedVersion: 2
+        x: 1549
+        y: 25
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a1a02326ba872460800000000000000
+      internalID: 7216889442762531237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_93
+      rect:
+        serializedVersion: 2
+        x: 1557
+        y: 22
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81f73b7861b3febf0800000000000000
+      internalID: -292950482803785960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_94
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 17
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eecfd110aa757cfa0800000000000000
+      internalID: -5780555209031942930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_95
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 17
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cb57756831139b70800000000000000
+      internalID: 8904479822159764423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_96
+      rect:
+        serializedVersion: 2
+        x: 713
+        y: 14
+        width: 20
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0763b4c3617b10b40800000000000000
+      internalID: 5404802333950031472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pier_97
+      rect:
+        serializedVersion: 2
+        x: 1358
+        y: 15
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 282690dd79fe3ac50800000000000000
+      internalID: 6675442508220686978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Pier_0: 3166566732015771295
+      Pier_1: 6136771744762009855
+      Pier_10: 106477188725483581
+      Pier_11: -8981077569695012633
+      Pier_12: -5218783959771219786
+      Pier_13: 1882139228350911978
+      Pier_14: 1954213874927954409
+      Pier_15: -3223156441486914152
+      Pier_16: 8583606482764486792
+      Pier_17: -7242108618109565936
+      Pier_18: -920436984123028865
+      Pier_19: -2567477454126029060
+      Pier_2: -5852033670587542914
+      Pier_20: 573571341660013172
+      Pier_21: 7900295935225428334
+      Pier_22: 3968599019233343015
+      Pier_23: 1120535198519180268
+      Pier_24: 4072251402087308375
+      Pier_25: 8986609900428785104
+      Pier_26: 3961426278629141888
+      Pier_27: -5657876643072651716
+      Pier_28: 7489239339850429232
+      Pier_29: 7173362755772006884
+      Pier_3: 803578758262243066
+      Pier_30: -2136039399403760144
+      Pier_31: 2812109656813453435
+      Pier_32: 7696328412179190903
+      Pier_33: -1520578927678998067
+      Pier_34: -2160578277995810585
+      Pier_35: 8949928899814962077
+      Pier_36: 7055539715707265257
+      Pier_37: -2820092490028098898
+      Pier_38: -6572765061229134478
+      Pier_39: 2616553928731820708
+      Pier_4: -1348478474994082117
+      Pier_40: 1437466874364211947
+      Pier_41: -3166765641358925494
+      Pier_42: 2165424826230322605
+      Pier_43: 5718635402010578208
+      Pier_44: 2248860028313192243
+      Pier_45: 3415107428024447327
+      Pier_46: 5039185806666068614
+      Pier_47: 6581361066370035169
+      Pier_48: -7836593549141214379
+      Pier_49: -9194075072254535629
+      Pier_5: -4376691793902914247
+      Pier_50: 6881611524584144632
+      Pier_51: 5126664718467187104
+      Pier_52: -7196069705001152984
+      Pier_53: -5138036994598847102
+      Pier_54: -2820269885368076618
+      Pier_55: 2313269482409623612
+      Pier_56: 2699784808486828423
+      Pier_57: 1841768103906079438
+      Pier_58: 8677996239492277557
+      Pier_59: 4865854678305034409
+      Pier_6: 3749757400885034495
+      Pier_60: -791223984832359916
+      Pier_61: 5217538464580763070
+      Pier_62: -330035780175506330
+      Pier_63: 760466045380927956
+      Pier_64: -887493202571613723
+      Pier_65: -5484119439684162713
+      Pier_66: -8137334165609028518
+      Pier_67: -8003438040762025760
+      Pier_68: -6894614864950218394
+      Pier_69: -817471063031242847
+      Pier_7: 5778279723372527373
+      Pier_70: -8306890755432638821
+      Pier_71: 4231790537596320834
+      Pier_72: -1993594654861049507
+      Pier_73: -943615365038508187
+      Pier_74: 8100044188918127197
+      Pier_75: -5790561569847059733
+      Pier_76: 4053917448607746335
+      Pier_77: 5814174444696905467
+      Pier_78: -4122110037925447632
+      Pier_79: -352032483498645549
+      Pier_8: -7616626970742898401
+      Pier_80: -8252812005087224237
+      Pier_81: -4925665237449393528
+      Pier_82: -4649630787890710610
+      Pier_83: 1456276981578597698
+      Pier_84: -7875477154589351784
+      Pier_85: 133685279522693021
+      Pier_86: -7886641226318872228
+      Pier_87: 1985403373320162039
+      Pier_88: -2503059051365525310
+      Pier_89: 6099715826528020397
+      Pier_9: -485133267508147993
+      Pier_90: -1264648302114890836
+      Pier_91: -2363832153391743662
+      Pier_92: 7216889442762531237
+      Pier_93: -292950482803785960
+      Pier_94: -5780555209031942930
+      Pier_95: 8904479822159764423
+      Pier_96: 5404802333950031472
+      Pier_97: 6675442508220686978
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

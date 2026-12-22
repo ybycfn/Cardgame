@@ -12,6 +12,7 @@ namespace CardGame.UI
         [SerializeField] private Text _health, _deckCount, _unlocks;
         [SerializeField] private Button _deckButton;
         private GameRoot _app;
+        private Text _hint;
         private MapConnection[] _paths;
         private readonly Dictionary<string, RectTransform> _positions = new Dictionary<string, RectTransform>();
 
@@ -22,6 +23,18 @@ namespace CardGame.UI
             _health.text = app.Run.heroHp + "/" + app.Run.heroMax;
             _deckCount.text = "卡组 " + app.Run.deck.Count + "/" + Rules.DeckMax + " 张";
             _unlocks.text = "解锁 " + Meta.Unlocks + "/" + Rules.UnlockTotal;
+            if (!_hint)
+            {
+                _hint = transform.Find("Hint")?.GetComponent<Text>();
+                if (!_hint) return;
+                _hint.color = C.text;
+                var outline = _hint.gameObject.AddComponent<Outline>();
+                outline.effectColor = new Color32(12, 11, 24, 230);
+                outline.effectDistance = new Vector2(2, -2);
+            }
+            Run run = app.Run;
+            _hint.text = $"金币 {run.gold}    余温 {run.warmth}    ·    选择发光的节点前进" +
+                (run.watchmanOpeningDamage > 0 ? $"    ·    守夜人开局心火 -{run.watchmanOpeningDamage}" : "");
         }
 
         public void ShowRoute(Run run, System.Action<string> enter)
@@ -50,8 +63,8 @@ namespace CardGame.UI
                     bool visited = run.cleared.Contains(node.id) && run.cleared.Contains(target);
                     bool reachable = node.id == run.currentNode;
                     path.GetComponent<Image>().color = visited ? new Color32(204, 148, 67, 255)
-                        : reachable ? new Color32(255, 218, 116, 255) : new Color32(117, 91, 66, 190);
-                    path.Thickness = visited || reachable ? 8 : 5;
+                        : reachable ? new Color32(255, 218, 116, 255) : new Color32(232, 237, 255, 205);
+                    path.Thickness = visited || reachable ? 3 : 2;
                 }
                 bool available = next.Contains(node.id);
                 view.Icon.rectTransform.localScale = Vector3.one;

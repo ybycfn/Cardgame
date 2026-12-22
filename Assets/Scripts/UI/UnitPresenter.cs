@@ -19,10 +19,10 @@ namespace CardGame.UI
         {
             name = "Unit_" + unit.uid + "_" + unit.name;
             Name.text = unit.name;
-            Name.color = unit.side == Side.Player ? C.gold : new Color32(220, 160, 160, 255);
+            Name.color = Color.white;
             Attack.text = unit.atk.ToString();
             Health.text = Mathf.Max(0, unit.hp).ToString();
-            Health.color = unit.hp < unit.maxHp ? C.red : Color.white;
+            Health.color = Color.white;
             string[] arts = unit.artIds ?? new string[0];
             bool fused = arts.Length > 1;
             RightHalf.SetActive(fused);
@@ -38,7 +38,7 @@ namespace CardGame.UI
             for (int i = 0; i < Keywords.Length; i++)
             {
                 Keywords[i].gameObject.SetActive(i < shown.Count);
-                if (i < shown.Count) Ui.SetSprite(Keywords[i], Ui.KwIcon(shown[i]));
+                if (i < shown.Count) Ui.SetKeyword(Keywords[i], shown[i]);
             }
         }
 

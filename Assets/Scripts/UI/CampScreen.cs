@@ -84,8 +84,8 @@ namespace CardGame.UI
             {
                 CardInst c = deck[i];
                 int col = i % 8, row = i / 8;
-                float x = (col - 3.5f) * 190f, y = 80f - row * 240f;
-                RectTransform card = CardView.BuildCard(_cardPrefab, _grid, CardView.InstToData(c), 0.82f, x, y);
+                float x = (col - 3.5f) * 190f, y = 134f - row * 219f;
+                RectTransform card = CardView.BuildCard(_cardPrefab, _grid, CardView.InstToData(c), 0.75f, x, y);
                 int iid = c.iid;
                 Ui.On(card.gameObject, () => OnCardClick(iid));
                 _cards[iid] = card;

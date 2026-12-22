@@ -10,6 +10,7 @@ namespace CardGame.Core
     {
         public string id;
         public NodeKind kind;
+        public ChapterEvent story;
         public string encId;
         public string label;
         // 地图 UI 坐标（设计分辨率 1920x1080，中心原点）
@@ -29,7 +30,7 @@ namespace CardGame.Core
             new MapNode { id = "n1", kind = NodeKind.Battle, encId = "n1", label = "战斗·哥布林巡逻队", x = -600, y = -140, next = new[] { "n2a", "n2b" } },
 
             new MapNode { id = "n2a", kind = NodeKind.Battle, encId = "n2a", label = "战斗·石像与猎犬", x = -400, y = 40, next = new[] { "n3" } },
-            new MapNode { id = "n2b", kind = NodeKind.Event, label = "事件·迷雾", x = -400, y = -320, next = new[] { "n3" } },
+            new MapNode { id = "n2b", kind = NodeKind.Event, story = ChapterEvent.Cradle, label = "事件·摇篮", x = -400, y = -320, next = new[] { "n3" } },
 
             new MapNode { id = "n3", kind = NodeKind.Battle, encId = "n3", label = "战斗·腐骸犬群", x = -180, y = -140, next = new[] { "camp" } },
 
@@ -37,7 +38,7 @@ namespace CardGame.Core
 
             new MapNode { id = "elite", kind = NodeKind.Elite, encId = "elite", label = "精英·毒巢", x = 260, y = -140, next = new[] { "n6a", "n6b" } },
 
-            new MapNode { id = "n6a", kind = NodeKind.Event, label = "事件·幽径", x = 480, y = 40, next = new[] { "chest" } },
+            new MapNode { id = "n6a", kind = NodeKind.Event, story = ChapterEvent.Altar, label = "事件·饥饿的献火台", x = 480, y = 40, next = new[] { "chest" } },
             new MapNode { id = "n6b", kind = NodeKind.Altar, label = "祭坛·融合", x = 480, y = -320, next = new[] { "chest" } },
 
             new MapNode { id = "chest", kind = NodeKind.Chest, label = "宝箱", x = 680, y = -140, next = new[] { "boss" } },
@@ -68,6 +69,8 @@ namespace CardGame.Core
         public bool altarDone;
         // 本局已经历过的事件（避免重复）
         public List<string> usedEvents = new List<string>();
+        public int gold, warmth;
+        public int watchmanOpeningDamage;
         public bool inChapterTwo;
         public RegistryChoice registryChoice;
         public int lampScore;

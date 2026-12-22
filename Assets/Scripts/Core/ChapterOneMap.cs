@@ -139,6 +139,16 @@ namespace CardGame.Core
                     });
                 }
             }
+            // 汇报版仅开放已完成正式美术的两个探索事件。旧屋实装保留，后续可恢复入池。
+            var pool = new List<ChapterEvent> { ChapterEvent.Cradle, ChapterEvent.Altar };
+            foreach (var node in nodes)
+            {
+                if (node.kind != NodeKind.Event) continue;
+                int pick = random.Next(pool.Count);
+                node.story = pool[pick];
+                pool.RemoveAt(pick);
+                node.label = ChapterEvents.Label(node.story);
+            }
             return new ChapterOneMap { seed = seed, forks = route.Forks, nodes = nodes.ToArray() };
         }
     }

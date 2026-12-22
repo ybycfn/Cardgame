@@ -144,7 +144,7 @@
 工程基线,目录元数据,Assets/Resources/UI.meta,已有,,保留原目录的 .meta；本行 SHA-256 校验目录元文件,172,46f76ed5dd496c7e0d940d9727cde088a2ceac7b91dff92f85603b68c097aed9,,
 工程基线,场景／渲染／输入,Assets/Resources/UI/UIAlphaKeyed.mat,已有,,UI 亮度键控材质或 Shader,1078,f272164a50511f243fdd06a47a40e67f7668ca6c2d5c32489c577d9353c1eb35,1e8b337d023909a4894489c4eaa75378,ca8341e4ebc5ff1e9ea50b3ec0244795f27d6180dd3d6440155d6bc30367c210
 工程基线,目录元数据,Assets/Scenes.meta,已有,,保留原目录的 .meta；本行 SHA-256 校验目录元文件,172,a80a7b316e7d7ce80c8a01ecb374702a04e91228a0729629c894c70250baea5d,,
-实验与模板,工程附带,Assets/Scenes/Battle25DPrototype.unity,已有,,工程归档保留；复现时从 CardGame.unity 启动,9549,2539aa4dae2a587e6d33942e157ae2d01aeb0e7877818e0c61eae795bc986551,dcf1410790339904eadd23b6641a252f,a2b1be591072bec10f56847e6336981f76277b395553f2f154f563296692c02a
+实验与模板,工程附带,Assets/Scenes/Legacy/Battle25DPrototype.unity,已有,,工程归档保留；复现时从 CardGame.unity 启动,9549,2539aa4dae2a587e6d33942e157ae2d01aeb0e7877818e0c61eae795bc986551,dcf1410790339904eadd23b6641a252f,a2b1be591072bec10f56847e6336981f76277b395553f2f154f563296692c02a
 工程基线,场景／渲染／输入,Assets/Scenes/CardGame.unity,已有,,主场景与已绑定的界面、舞台实例,113603,2f93afdb15fc64770da78e704bb8830cfea4216ab40f278f118540d60fb1f0f4,48c53ed1419969a429e78466ffb4ded8,11cce978f2a2aec0e981f57a179eee2c9a16a356bf8c410e7afef746da7c5163
 工程基线,目录元数据,Assets/Screenshots.meta,已有,,保留原目录的 .meta；本行 SHA-256 校验目录元文件,172,7de3aa99cf66dce16da3620d86fa9cc547268e57d3ab47cebf6728fa23c7df8f,,
 工程基线,目录元数据,Assets/Scripts.meta,已有,,保留原目录的 .meta；本行 SHA-256 校验目录元文件,172,67ac5c16e6ecfc6b80e32f35ea46d5068854b8d10a75e8ab1346457bc379fd77,,

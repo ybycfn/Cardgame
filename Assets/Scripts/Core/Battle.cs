@@ -72,6 +72,11 @@ namespace CardGame.Core
             Weapon = weapon;
             _featuredCompanionIid = featuredCompanionIid;
             enemyHeroHp = enc.heroHp;
+            if (!run.inChapterTwo && enc.id == "boss" && run.watchmanOpeningDamage > 0)
+            {
+                enemyHeroHp = System.Math.Max(1, enemyHeroHp - run.watchmanOpeningDamage);
+                run.watchmanOpeningDamage = 0;
+            }
             InitializeChapterObjective();
             terrain = new[]
             {

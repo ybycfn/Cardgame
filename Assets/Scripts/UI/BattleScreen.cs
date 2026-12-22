@@ -94,6 +94,7 @@ namespace CardGame.UI
             if (!_feedback) _feedback = GetComponent<BattleFeedback>();
             _background.sprite = _enc.bossBg ? _bossBackground : _normalBackground;
             OpenWorldStage();
+            InitHandDrawer();
             Ui.SetSprite(_enemyPortrait, _enc.heroArt);
             if (_battle.Lockkeeper)
                 _enemyPortrait.sprite = Resources.Load<Sprite>(Ui.ArtDir + "首领_封灯官") ?? _enemyPortrait.sprite;
@@ -101,7 +102,7 @@ namespace CardGame.UI
             Transform title = transform.Find("HUD/EnemyIntent/Title");
             if (title) Ui.SetLabel(title.GetComponent<Text>(), _battle.IsShrineTrial ? "本回合敌方意图" : "下回合增援 · 点击查看");
             Ui.SetLabel(_hintLabel, "你的回合 · 点牌拿起，右键 / Esc 取消，空格结束回合");
-            SetInfo("提示", new[] { $"起手 {Rules.OpeningDraw} 张 · 手牌上限 {Rules.HandMax} 张 · 每回合抽 {Rules.DrawPerTurn} 张",
+            SetInfo("提示", new[] { $"起手{Rules.OpeningDraw}张，手牌上限{Rules.HandMax}张，每回合抽{Rules.DrawPerTurn}张",
                 "手牌是待出的牌；格子里的才是随从", "点手牌拿起 → 点空格落牌",
                 "点我方随从 → 融合（" + Rules.BattleFuseCost + " 能量）", "右键 / Esc 取消 · 空格结束回合" });
             if (_battle.IsShrineTrial)
@@ -161,7 +162,6 @@ namespace CardGame.UI
             {
                 var presenter = existing.GetComponent<UnitPresenter>();
                 presenter.Bind(u);
-                if (_worldStage) UpdateWorldUnitLabels(presenter, u);
                 return;
             }
             Vector2 point = CellPos((int)u.side, u.lane, u.row);
@@ -171,7 +171,6 @@ namespace CardGame.UI
             {
                 var presenter = view.GetComponent<UnitPresenter>();
                 PrepareWorldUnitLabels(view, presenter);
-                UpdateWorldUnitLabels(presenter, u);
                 return;
             }
             int uid = u.uid;
@@ -248,6 +247,7 @@ namespace CardGame.UI
                 return;
             }
             Sound("end");
+            SetHandDrawer(false);
             ClearMode();
             _battle.EndTurn();
             StartCoroutine(PlayEvents(_battle.TakeEvents()));
@@ -282,7 +282,7 @@ namespace CardGame.UI
             Ui.SetLabel(_energyLabel, _display.energy + "/" + _display.energyCap);
             Ui.SetLabel(_roundLabel, _battle.HoldingLamp ? $"守灯回合 {_display.round}/{_battle.LampRounds}" :
                 "回合 " + _display.round + (_display.round > Rules.SuddenDeathRound ? " · 决战期!" : ""));
-            Ui.SetLabel(_pileLabel, "手牌 " + _display.hand.Count + "/" + Rules.HandMax + " · 牌库 " + _display.drawCount + " · 弃牌 " + _display.discardCount);
+            Ui.SetLabel(_pileLabel, "手牌 " + _display.hand.Count + "/" + Rules.HandMax + "   牌库 " + _display.drawCount + "   弃牌 " + _display.discardCount);
             RefreshLampMarkers();
         }
 
@@ -297,13 +297,14 @@ namespace CardGame.UI
 
         // ================= 手牌（扇形折叠） =================
         [Header("手牌布局与悬停动画")]
-        [SerializeField] private float HandCardScaleMax = 0.74f;
-        [SerializeField] private float HandBaseY = -420f;
+        [SerializeField] private float HandCardScaleMax = 0.61f;
+        [SerializeField, Range(.5f, 1f)] private float HandSpacing = .78f;
+        [SerializeField] private float HandBaseY = -411f;
         [SerializeField] private float HandMaxWidth = 900f;
-        [SerializeField] private float HandArcDrop = 6f;
-        [SerializeField] private float HandLift = 80f;
-        [SerializeField] private float HandTiltKeep = 0.65f;
-        [SerializeField] private float HandGrow = 1.15f;
+        [SerializeField] private float HandArcDrop = 12f;
+        [SerializeField] private float HandLift = 12f;
+        [SerializeField] private float HandTiltKeep = 0.25f;
+        [SerializeField] private float HandGrow = 1.27f;
         private readonly List<HandCard> _fan = new List<HandCard>();
         private int _fanHover = -1;
         private float _handScale = 0.72f;   // 当前手牌使用的卡面缩放（随张数自适应）
@@ -321,7 +322,7 @@ namespace CardGame.UI
             Vector2 p;
 
             // 弹层打开时手牌不响应，避免鼠标在弹窗上却把手牌抬起来
-            bool blocked = !CanInteract;
+            bool blocked = !CanInteract || !HandVisible;
             if (!blocked && _fan.Count > 0 && TryPointerInHand(out p))
             {
                 float w = CardView.CardW * _handScale;
@@ -362,6 +363,7 @@ namespace CardGame.UI
         private void Update()
         {
             if (!_shown) return;
+            RefreshHandDrawer(Time.unscaledDeltaTime);
             RefreshControls();
             UpdateFan();
             ReadBattleInput();
@@ -421,7 +423,7 @@ namespace CardGame.UI
         // ================= 交互 =================
         private void OnHandClick(int iid)
         {
-            if (!CanInteract) return;
+            if (!CanInteract || !HandVisible) return;
             CardInst c = _battle.hand.Find(k => k.iid == iid);
             if (c == null) return;
 
@@ -697,18 +699,25 @@ namespace CardGame.UI
         {
             Text b = Instantiate(_floatingTextPrefab, _fxLayer, false);
             b.text = text; b.fontSize = 44; b.color = color;
-            b.rectTransform.anchoredPosition = new Vector2(0, 90);
-            StartCoroutine(BannerRoutine(b, color));
+            b.rectTransform.anchoredPosition = new Vector2(0, _worldStage && _worldStage.Paired ? 110 : 90);
+            if (text == "敌方回合")
+            {
+                b.fontSize = 36;
+                Ui.Decoration(b.transform, "UI_装饰条-右", 254, 0, 348, 36);
+                Ui.Decoration(b.transform, "UI_装饰条-右", -254, 0, 348, 36).rectTransform.localScale = new Vector3(-1, 1, 1);
+            }
+            StartCoroutine(BannerRoutine(b));
         }
 
-        private IEnumerator BannerRoutine(Text b, Color baseColor)
+        private IEnumerator BannerRoutine(Text b)
         {
+            var group = b.gameObject.AddComponent<CanvasGroup>();
             float t = 0f;
             while (t < 0.15f)
             {
                 if (b == null) yield break;
                 t += Time.deltaTime;
-                SetTextAlpha(b, baseColor, Mathf.Clamp01(t / 0.15f));
+                group.alpha = Mathf.Clamp01(t / 0.15f);
                 yield return null;
             }
             t = 0f;
@@ -723,17 +732,10 @@ namespace CardGame.UI
             {
                 if (b == null) yield break;
                 t += Time.deltaTime;
-                SetTextAlpha(b, baseColor, 1f - Mathf.Clamp01(t / 0.25f));
+                group.alpha = 1f - Mathf.Clamp01(t / 0.25f);
                 yield return null;
             }
             if (b != null) Destroy(b.gameObject);
-        }
-
-        private static void SetTextAlpha(Text t, Color baseColor, float a)
-        {
-            Color c = baseColor;
-            c.a = a;
-            t.color = c;
         }
 
         private void Shake(float strength)
@@ -1113,7 +1115,7 @@ namespace CardGame.UI
 
                 case "enemyTurn":
                     Ui.SetLabel(_hintLabel, "敌方行动中 · 等待结算");
-                    Banner("—— 敌方回合 ——", new Color32(230, 150, 130, 255));
+                    Banner("敌方回合", Color.white);
                     return 0.6f;
 
                 case "sudden":

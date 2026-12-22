@@ -11,7 +11,7 @@ namespace CardGame.UI
         public Sprite[] Frames;
         public Image Artwork, MaterialArtwork;
         public GameObject MaterialBadge, CostRoot, AttackRoot, HealthRoot, Selection;
-        public Text Name, Cost, Attack, Health, Level, Type;
+        public Text Name, Cost, Attack, Health, Level, Type, Description;
         public Image[] Keywords;
         public Image[] RarityBorder;
         public string PreviewCardId = "squirrel";
@@ -25,6 +25,7 @@ namespace CardGame.UI
             MaterialBadge.SetActive(fused);
             if (fused) Ui.SetSprite(MaterialArtwork, data.artIds[1]);
             Name.text = data.name;
+            if (Description) Description.text = data.text ?? "";
             Cost.text = data.cost.ToString();
             CostRoot.SetActive(data.cost >= 0);
             Attack.text = data.atk.ToString();
@@ -32,16 +33,12 @@ namespace CardGame.UI
             bool minion = data.type == CardType.Minion;
             AttackRoot.SetActive(minion);
             HealthRoot.SetActive(minion);
-            Type.gameObject.SetActive(!minion);
-            Type.text = data.type == CardType.Field ? "场地" : "服务牌";
+            Type.text = minion ? CardView.KeywordSummary(data.kws)
+                : data.type == CardType.Field ? "场地" : "服务牌";
             Level.text = data.level > 0 ? "+" + data.level : "";
-            foreach (Image border in RarityBorder) border.color = Ui.Rarity(data.rarity);
-            Kw[] kws = data.kws ?? new Kw[0];
-            for (int i = 0; i < Keywords.Length; i++)
-            {
-                Keywords[i].gameObject.SetActive(i < kws.Length);
-                if (i < kws.Length) Ui.SetSprite(Keywords[i], Ui.KwIcon(kws[i]));
-            }
+            foreach (Image border in RarityBorder)
+                border.color = data.rarity > 0 ? Ui.Rarity(data.rarity) : Color.clear;
+            foreach (Image keyword in Keywords) keyword.gameObject.SetActive(false);
             Selection.SetActive(false);
         }
 

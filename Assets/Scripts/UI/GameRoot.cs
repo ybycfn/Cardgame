@@ -14,6 +14,8 @@ namespace CardGame.UI
         [SerializeField] private BattleScreen _battleScreen;
         [SerializeField] private OverlayController _overlays;
         [SerializeField] private bool _saveProgress = true;
+        private EventExploration _event;
+        private Camera _mapCamera;
 
         internal event Action ChapterCompleted;
 
@@ -76,7 +78,7 @@ namespace CardGame.UI
                     break;
                 case NodeKind.Event:
                     HideScreens();
-                    CardGame.UI.Overlays.ShowEventOverlay(this, ShowMap);
+                    OpenEvent(node);
                     break;
                 case NodeKind.Altar:
                     HideScreens();
@@ -95,8 +97,49 @@ namespace CardGame.UI
             }
         }
 
+        private void OpenEvent(MapNode node)
+        {
+            ChapterEvent story = ChapterEvents.StoryOf(node);
+            var prefab = Resources.Load<GameObject>("ChapterOneEvents/" + story)?.GetComponent<EventExploration>();
+            if (!prefab)
+            {
+                Debug.LogError($"找不到事件预制体 {story}，返回地图。");
+                ShowMap();
+                return;
+            }
+            _mapCamera = Camera.main;
+            _event = Instantiate(prefab);
+            _event.Initialize(this, story);
+            SetExploring(true);
+        }
+
+        private void SetExploring(bool exploring)
+        {
+            _event.gameObject.SetActive(exploring);
+            if (_mapCamera) _mapCamera.enabled = !exploring;
+            _layerPopup.GetComponentInParent<Canvas>(true).gameObject.SetActive(!exploring);
+        }
+
+        internal void StartEventBattle()
+        {
+            if (!_event || !_event.isActiveAndEnabled) return;
+            SetExploring(false);
+            _battleScreen.Show(this, Run.currentNode, encounter: DB.Encounters[ChapterEvents.Elite]);
+        }
+
         public void OnBattleEnd(bool win, string nodeId)
         {
+            if (_event && nodeId == Run.currentNode)
+            {
+                if (win)
+                {
+                    _battleScreen.Hide();
+                    SetExploring(true);
+                    _event.EliteDefeated();
+                    return;
+                }
+                HideScreens();
+            }
             MapNode node = Run.NodeBy(nodeId);
             if (_saveProgress) SaveSystem.SaveRun(Run);
 
@@ -121,6 +164,13 @@ namespace CardGame.UI
         // 切屏只隐藏既有界面；编辑器中的排版和引用始终保留。
         internal void HideScreens()
         {
+            if (_event)
+            {
+                SetExploring(false);
+                Destroy(_event.gameObject);
+                _event = null;
+                _mapCamera = null;
+            }
             _overlays.CloseAll();
             _mapScreen.Hide();
             _campScreen.Hide();
